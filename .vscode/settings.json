@@ -1,0 +1,5 @@
+{
+    "PandocCiter.DefaultBibs": "references.bib",
+    "PandocCiter.ViewType": "inline",
+    "editor.suggestOnTriggerCharacters": true,
+}
