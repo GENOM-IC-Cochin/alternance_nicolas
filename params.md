@@ -10,16 +10,30 @@ Briefings in Bioinformatics [@CallpeakMACS3301]
 ## Bowtie2 Mapping Parameters
 
 ## Human Genome Reference
-We us the latest major release of GRC38/hg38, the human genome reference from the [Human Genome Consortium](https://www.ncbi.nlm.nih.gov/grc) 
+We use the latest major release of GRC38/hg38, the human genome reference from the [Genome Reference Consortium](https://www.ncbi.nlm.nih.gov/grc):
 
-[NCBI](https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/GCF_000001405.38/download?include_annotation_type=GENOME_FASTA&include_annotation_type=GENOME_GFF&include_annotation_type=RNA_FASTA&include_annotation_type=CDS_FASTA&include_annotation_type=PROT_FASTA&include_annotation_type=SEQUENCE_REPORT&hydrated=FULLY_HYDRATED): [https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001405.38/(https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001405.38/)] from https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001405.40/.
+[The National Center for Biotechnology Information (NCBI)](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001405.38/): Here is the direct link for hg38.p12 with [URL](https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/GCF_000001405.38/download?include_annotation_type=GENOME_FASTA&include_annotation_type=GENOME_GFF&include_annotation_type=RNA_FASTA&include_annotation_type=CDS_FASTA&include_annotation_type=PROT_FASTA&include_annotation_type=SEQUENCE_REPORT&hydrated=FULLY_HYDRATED). You'll get ncbi_dataset.zip; the fasta is in something like "ncbi_dataset/ncbi_dataset/data/GCF_000001405.38/GCF_000001405.38_GRCh38.p12_genomic.fna". 
+You can also get it with [FTP](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.38_GRCh38.p12/GCF_000001405.38_GRCh38.p12_genomic.fna.gz) directly. You can browse the [ftp database](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/) and take the version that you want. Here we take the RefSeq (GCF) instead of the GenBank (GCA) because it has additionnal annotations. But for a simple mapping, the annotations don't change much. 
 
-[Wellcome Sanger Institute](https://www.sanger.ac.uk/data/genome-reference-consortium/)
+Here the genome is in higher and lower case letters, indicating respectively the high complexity regions and the repetitive, low complexity regions. [@RepeatMaskerDocumentation, @choudharyAnswerUppercaseVs2017]. This acts as a soft mask that can sometimes be used to optimize the mapping [@myersDetectingMaskingRepeats2016, @5GenerateAlignments]. But not all tools can use the soft mask; BWA, tophat, and bowtie2 can't @HowTochooseReference.
 
+[The Wellcome Sanger Institute](https://www.sanger.ac.uk/data/genome-reference-consortium/), which redirects to NCBI.
 
+[The McDonnell Genome Institute at Washington University](https://genome.wustl.edu/items/reference-genome-improvement/), which redirects to NCBI.
 
-[NCBI by chromosomes](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.15_GRCh38/GCA_000001405.15_GRCh38_assembly_structure/Primary_Assembly/assembled_chromosomes/FASTA/)
-[UCSC](http://hgdownload.cse.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz)
+[Ensembl project](https://www.ensembl.org/info/data/ftp/index.html), a project maintained by [The European Bioinformatics Institute (EBI)](https://www.ebi.ac.uk/), which is part of the [European Molecular Biology Laboratory](https://www.embl.org/). Do not download the "rm" (removed masked) that is not adapted for mapping due to the missing sequences ("unique" sequences won't really be unique), use the "sm" (soft masked), or no mask at all. Download the primary assembly to have all the chromosomes in one gzipped fasta (Homo_sapiens.GRCh38.dna_sm.primary_assembly.fa.gz). 
+
+There are some small differences mainly in the annotation and metadata, between Ensembl and NCBI versions. 
+
+The two last members of the GRC are the [Zebrafish Model Organism Database](http://zfin.org/) and the [Rat Genome Database](https://rgd.mcw.edu/).
+
+[The University of California at Santa Cruz (UCSC)](https://genome.ucsc.edu/) (not a part of the GRC) offers the download of the human reference genome from the GRC, [here](http://hgdownload.cse.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz) and, alternatively in [current genomes](https://hgdownload.soe.ucsc.edu/downloads.html), [here](https://hgdownload.soe.ucsc.edu/goldenPath/currentGenomes/Homo_sapiens/bigZips/hg38.fa.gz).
+
+We could also use the genome from the [Human Genome Project]()
+
+We could use the genome from the [Human Pangenome Reference Consortium](https://humanpangenome.org/#) https://anvilproject.org/?
+
+ENCODE ?
 
 ## Macs3 Peak-calling Parameters
 
@@ -55,7 +69,7 @@ narrow:
 
 
 
-
+## Blacklist
 
 ## DA
 

@@ -1,5 +1,10 @@
 ## Tools
 
+After long reads are generated from the PacBio, we assemble them using the Falcon algorithm followed by error correction using Quiver. 
+PacBio
+Falcon
+Quiver
+
 **For compression**
 
 - bzip2 is a good compromise between speed and compression, but isn't the most efficient. Use pbzip2 to paralellize.
