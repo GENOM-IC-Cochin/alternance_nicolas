@@ -29,11 +29,9 @@ The two last members of the GRC are the [Zebrafish Model Organism Database](http
 
 [The University of California at Santa Cruz (UCSC)](https://genome.ucsc.edu/) (not a part of the GRC) offers the download of the human reference genome from the GRC, [here](http://hgdownload.cse.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz) and, alternatively in [current genomes](https://hgdownload.soe.ucsc.edu/downloads.html), [here](https://hgdownload.soe.ucsc.edu/goldenPath/currentGenomes/Homo_sapiens/bigZips/hg38.fa.gz).
 
-We could also use the genome from the [Human Genome Project]()
+We could also use the genome from the [Human Genome Project](https://www.genome.gov/human-genome-project) but since it is the ancestor of the GRC release, it is more interesting to use the latest hg38 @nurkCompleteSequenceHuman2022.
 
-We could use the genome from the [Human Pangenome Reference Consortium](https://humanpangenome.org/#) https://anvilproject.org/?
-
-ENCODE ?
+We could use the genome from the [Human Pangenome Reference Consortium](https://humanpangenome.org/#) ([hpp_pangenome_resources github](https://github.com/human-pangenomics/hpp_pangenome_resources) > [HPRC Assembly GitHub repository](https://github.com/human-pangenomics/HPP_Year1_Assemblies)) to get the [maternal](https://s3-us-west-2.amazonaws.com/human-pangenomics/working/HPRC/HG00438/assemblies/year1_f1_assembly_v2_genbank/HG00438.maternal.f1_assembly_v2_genbank.fa.gz) or [paternal](https://s3-us-west-2.amazonaws.com/human-pangenomics/working/HPRC/HG00438/assemblies/year1_f1_assembly_v2_genbank/HG00438.paternal.f1_assembly_v2_genbank.fa.gz) genome fasta files.
 
 ## Macs3 Peak-calling Parameters
 
