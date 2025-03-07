@@ -101,6 +101,7 @@ Macs3 is well-maintained, with a good documentation, very present in litterature
 - HMMpeak
 - SEACR
 - LanceOtron
+- [FindPeak](https://vancouvershortr.sourceforge.net/) Not maintained
 
 **QC Bam/Bed**
 ChIP-QC

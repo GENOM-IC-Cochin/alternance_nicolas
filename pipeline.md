@@ -1,3 +1,8 @@
+---
+bibliography: [references.bib]
+csl: briefings-in-bioinformatics.csl
+---
+
 ## Pipeline explanation
 
 **For compression**
@@ -31,7 +36,7 @@ kb_fastqc - not maintained https://github.com/samseaver/kb_fastqc
 
 Read trimming and filtering
 
-fastp https://github.com/OpenGene/fastp
+fastp https://github.com/OpenGene/fastp 
 trimmomatic https://github.com/usadellab/Trimmomatic
 cutadapt very well maintained https://github.com/marcelm/cutadapt/
 
@@ -44,6 +49,10 @@ skewer not maintained https://github.com/relipmoc/skewer
 
 We use fastp to remove low quality reads, cut excess adapter (due to small reads), and cut the ChIP-seq size to 59, to have the same read length for all files.
 Before and after, we test the quality with fastQC.
+
+**Check contamination**
+https://www.bioinformatics.babraham.ac.uk/projects/fastq_screen/
+https://github.com/jenniferlu717/KrakenTools/
 
 **mapping/alignement**
 We use GRCh38 (hg38). We have two conditions EF10 and AJ, both are female so we remove the chrY. We know our disease isn't linked to mitochondria so we remove chrM. We remove it from the genome fasta file, then we use bowtie-build to be able to use it with bowtie2. We shouldn't find any sequence from chrY and M so we can safely not map them. 
@@ -121,4 +130,15 @@ pygenometracks?
 **Annotation**
 ChIPseeker > ChIPpeakanno ?
 HOMER...
+
+**Pipeline**
+[Snakemake](https://snakemake.readthedocs.io/en/stable/)
+
+[BioQueue](https://academic.oup.com/bioinformatics/article/33/20/3286/3870464)
+
+[NextFlow](https://www.nextflow.io/)
+
+[Common Workflow Language (CWL)](https://github.com/common-workflow-language/)
+
+[Ginko Bioworks](https://www.ginkgo.bio/resources/blog/ngs-data-pipeline-part-1) is more adapted for many short calculations rather than a few big calculations, so it is less interesting for this pipeline @WhyAreBioinformatics.
 

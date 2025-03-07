@@ -1,4 +1,5 @@
 - search params
+- Why remove the duplicates and the last nulceotide in bowtie2 and not in fastp ?
 - search tools
 - snakemake
 - R

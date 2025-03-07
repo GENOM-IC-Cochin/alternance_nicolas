@@ -8,6 +8,8 @@ Briefings in Bioinformatics [@CallpeakMACS3301]
 # Parameters
 
 ## Bowtie2 Mapping Parameters
+For [bowtie2](https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml), we use "--trim3 1" to remove the last nucleotide since it has a lower quality (due to each quality being recalculated with the next nucleotide). [Fastp](https://open.bioqueue.org/home/knowledge/showKnowledge/sig/fastp) can do it too on the fastq with "--trim_tail1 1".
+To be very precise, we can add "--very-sensitive" (-D 15  -R 2 -N 0 -L 20 -i S,1,0.75) combined with -N 1, but that also makes it slower. "--no-unal" makes it ignore failed records.
 
 ## Human Genome Reference
 We use the latest major release of GRC38/hg38, the human genome reference from the [Genome Reference Consortium](https://www.ncbi.nlm.nih.gov/grc):
@@ -29,15 +31,20 @@ The two last members of the GRC are the [Zebrafish Model Organism Database](http
 
 [The University of California at Santa Cruz (UCSC)](https://genome.ucsc.edu/) (not a part of the GRC) offers the download of the human reference genome from the GRC, [here](http://hgdownload.cse.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz) and, alternatively in [current genomes](https://hgdownload.soe.ucsc.edu/downloads.html), [here](https://hgdownload.soe.ucsc.edu/goldenPath/currentGenomes/Homo_sapiens/bigZips/hg38.fa.gz).
 
-We could also use the genome from the [Human Genome Project](https://www.genome.gov/human-genome-project) but since it is the ancestor of the GRC release, it is more interesting to use the latest hg38 @nurkCompleteSequenceHuman2022.
+We could also use the genome from the [Human Genome Project](https://www.genome.gov/human-genome-project) but since it is the ancestor of the GRC release, it is more interesting to use the latest GRC38/hg38 @nurkCompleteSequenceHuman2022.
 
-We could use the genome from the [Human Pangenome Reference Consortium](https://humanpangenome.org/#) ([hpp_pangenome_resources github](https://github.com/human-pangenomics/hpp_pangenome_resources) > [HPRC Assembly GitHub repository](https://github.com/human-pangenomics/HPP_Year1_Assemblies)) to get the [maternal](https://s3-us-west-2.amazonaws.com/human-pangenomics/working/HPRC/HG00438/assemblies/year1_f1_assembly_v2_genbank/HG00438.maternal.f1_assembly_v2_genbank.fa.gz) or [paternal](https://s3-us-west-2.amazonaws.com/human-pangenomics/working/HPRC/HG00438/assemblies/year1_f1_assembly_v2_genbank/HG00438.paternal.f1_assembly_v2_genbank.fa.gz) genome fasta files.
+We could use the genome from the [Human Pangenome Reference Consortium](https://humanpangenome.org/#) ([hpp_pangenome_resources github](https://github.com/human-pangenomics/hpp_pangenome_resources) > [HPRC Assembly GitHub repository](https://github.com/human-pangenomics/HPP_Year1_Assemblies)) to get the [maternal](https://s3-us-west-2.amazonaws.com/human-pangenomics/working/HPRC/HG00438/assemblies/year1_f1_assembly_v2_genbank/HG00438.maternal.f1_assembly_v2_genbank.fa.gz) or [paternal](https://s3-us-west-2.amazonaws.com/human-pangenomics/working/HPRC/HG00438/assemblies/year1_f1_assembly_v2_genbank/HG00438.paternal.f1_assembly_v2_genbank.fa.gz) genome fasta file.
 
 ## Macs3 Peak-calling Parameters
 
 ###  ChIP-seq
 
-broad: qvalue=0.01 @CallpeakMACS3301
+The official Macs3 doc suggests a qvalue of 0.01 for broad marks and 0.05 for narrow marks @CallpeakMACS3301.
+
+"When applying MACS to ChIP-Seq data with broad peaks, two advanced parameters should be set properly. First, such data increase the difficulty to build robust shifting size model, therefore it is recommended to skip the model building step by setting --nomodel in the command line. Second, the estimation of dynamic background works well for histone modification ChIP-Seq data with control. However, if no control data is available for ChIP-Seq data with broad peaks, the local background estimation should be skipped via setting --nolambda in the command line." 
+Hence, for broad peaks, use --nomodel and either an input or --nolambda without input @fengUsingMACSIdentify2011.
+
+Other usage examples: 
 
 broad ORC1: callpeak -g hs -B -q 0.05 --fe-cutoff 1.5 –broad @masORC1BindsCistranscribed2023
 
@@ -46,9 +53,6 @@ broad ORC1: Default settings (-q 0.05), --broad @kirsteinHumanORCMCM2021
 narrow ORC1: --nomodel –extsize 150 -g hs -B –SPMR -q 0.05 –keep-dup 1 @tianIntegrativeAnalysisDNA2024
 
 broad H4K20me3: SICER (v1.1) [87] using a redundancy threshold of 1, window size of 200 bp, fragment size of 150, effective genome fraction of 0.75, gap size of 200, and R of 0.01. @nelsonMappingH4K20me3Chromatin2016
-
-"When applying MACS to ChIP-Seq data with broad peaks, two advanced parameters should be set properly. First, such data increase the difficulty to build robust shifting size model, therefore it is recommended to skip the model building step by setting --nomodel in the command line. Second, the estimation of dynamic background works well for histone modification ChIP-Seq data with control. However, if no control data is available for ChIP-Seq data with broad peaks, the local background estimation should be skipped via setting --nolambda in the command line." 
-Use --nomodel and either input or --nolambda @fengUsingMACSIdentify2011
 
 H3K9me3: P value cutoff=0.05 @suiChIPseqAnalysisHistone2013
 
@@ -60,14 +64,26 @@ Narrow macs3: q-value=0.05 @CallpeakMACS3301, input or --nolambda @fengUsingMACS
 
 ### CUT&Tag
 
-broad: 
+"On the basis of precision and recall analysis, optimum SEACR H3K27ac peaks were called using the stringent setting and a threshold of 0.01. For MACS2, H3K27ac narrow peaks were called with local lambda deactivated and a q-value of 1×10-5. As a broader histone mark, H3K27me3 peaks were called with the same settings, but using the broad flag in MACS2, or by increasing the SEACR threshold to 0.1." @huCUTampTagRecoversHalf2022. 
+So with macs3, for broad and narrow, use q-value=e-5 and for broad add the broad flag.
 
-narrow: 
+Other usage examples: 
 
+broad: -q 0.1 https://yezhengstat.github.io/CUTTag_tutorial/
 
+for ORC1 macs2 q-value 0.05 @zhangNFIBFacilitatesReplication2023
 
+broad: -q 0.05 --broad https://www.cell.com/molecular-cell/fulltext/S1097-2765(23)00515-4 
+
+----
 
 ## Blacklist
+
+For ChIP-seq, the [ENCODE blacklist](https://github.com/Boyle-Lab/Blacklist/raw/refs/heads/master/lists/hg38-blacklist.v2.bed.gz) can be used @amemiyaENCODEBlacklistIdentification2019.
+
+For CUT&Tag, the method is recent (2019 @kaya-okurCUTTagEfficientEpigenomic2019) and there is not yet a blacklist region specific for it. We thus use the same as the one for the ChIP-seq.
+
+For CUT&RUN (2017 @skeneEfficientTargetedNuclease2017), the [problematic regions](https://static-content.springer.com/esm/art%3A10.1186%2Fs13059-023-03027-3/MediaObjects/13059_2023_3027_MOESM2_ESM.xlsx) have been identified @nordinCUTRUNSuspectList2023. There are unfortunately in xlsx format; it would be best to export them with a simple tab separated table, the bed format. 
 
 ## DA
 
