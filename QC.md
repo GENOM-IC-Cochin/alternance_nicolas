@@ -1,3 +1,66 @@
+## Number of reads
+
+## QC content
+
+## Quality scores
+
+## %PF
+
+
+## Mapping rate
+
+## Duplication rate
+
+## NRF: Non-redundant fraction -> complexity of library, unique fragments
+
+## PBC 1 and 2
+
+## fingerprinting / Lorrenz curve
+
+
+[Deeptools](https://github.com/deeptools/deepTools)
+
+
+
+## Peak shape and size
+
+## Relative Strand Correlation (RSC)
+
+## Normalized Strand Cross-Correlation (NSC)
+
+
+## RelCC
+
+## SSD
+
+## Fold enrichment
+
+## FRIP/%RIP: The fraction of reads in peaks
+**Interpretation**
+
+**Biais**
+
+What tool to use
+How it works, how it is calculated
+
+## Heatmap
+
+## PCA
+
+## signal distribution
+
+## peak profile
+
+## Irreproducible Discovery Rate (IDR)
+
+## Annotation to see the types of regions
+
+
+
+
+
+
+
 ## GC
 Global percentage
 Per sequence GC
