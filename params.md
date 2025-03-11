@@ -51,7 +51,7 @@ CUT&Tag broad: -q 0.05 --broad --nomodel. No noise in CUT&Tag, so less stringent
 
 CUT&Tag narrow: -q 0.05. No noise in CUT&Tag, so less stringent.
 
-CUT&RUN broad: -q 0.05 --broad --nomodel. No noise in CUT&RUN, so less stringent so as to not cut the peaks. But as much as going to 0.1.
+CUT&RUN broad: -q 0.05 --broad --nomodel. No noise in CUT&RUN, so less stringent so as to not cut the peaks. But not so much as going to 0.1.
 
 CUT&RUN narrow: -q 0.05 No noise in CUT&Tag, so less stringent.
 
@@ -112,7 +112,7 @@ broad: -q 0.05 --broad https://www.cell.com/molecular-cell/fulltext/S1097-2765(2
 
 ## Blacklist
 
-For ChIP-seq, the [ENCODE blacklist](https://github.com/Boyle-Lab/Blacklist/raw/refs/heads/master/lists/hg38-blacklist.v2.bed.gz) can be used @amemiyaENCODEBlacklistIdentification2019.
+For ChIP-seq and ATAC-seq @yanReadsInsightHitchhikers2020, the [ENCODE blacklist](https://github.com/Boyle-Lab/Blacklist/raw/refs/heads/master/lists/hg38-blacklist.v2.bed.gz) can be used @amemiyaENCODEBlacklistIdentification2019.
 
 For CUT&Tag, the method is recent (2019 @kaya-okurCUTTagEfficientEpigenomic2019) and there is not yet a blacklist of regions specific for it. We thus use the same as the one for the ChIP-seq.
 

@@ -9,8 +9,8 @@ readme = "README.md"
 [tasks]
 
 [dependencies]
-epic2 = ">=0.0.52,<0.0.53"
-sicer2 = ">=1.0.3,<2"
+epic2 = ">=0.0.52,<0.0.53" # dependency bottleneck
+sicer2 = ">=1.0.3,<2" # dependency bottleneck
 python = ">=3.10.15,<4"
 setuptools = ">=75.3.0,<76"
 deeptools = ">=3.5.5,<4"
@@ -20,3 +20,4 @@ fastqc = ">=0.12.1,<0.13"
 fastp = ">=0.24.0,<0.25"
 macs3 = ">=3.0.2,<4"
 multiqc = ">=1.25.2,<2"
+snakemake = ">=7.32.4,<8"

@@ -1,4 +1,19 @@
+---
+bibliography: [references.bib]
+csl: briefings-in-bioinformatics.csl
+---
+
+
+
+
 ## Tools
+
+fastp 0.23.4
+FastQC v0.12.1
+bedtools v2.30.0
+samtools 1.19 - Using htslib 1.19 - Copyright (C) 2023 Genome Research Ltd.
+openjdk 17.0.6-ea 2023-01-17 LTS - OpenJDK Runtime Environment (Red_Hat-17.0.6.0.9-0.3.ea.el8) (build 17.0.6-ea+9-LTS) - OpenJDK 64-Bit Server VM (Red_Hat-17.0.6.0.9-0.3.ea.el8) (build 17.0.6-ea+9-LTS, mixed mode, sharing)
+
 
 After long reads are generated from the PacBio, we assemble them using the Falcon algorithm followed by error correction using Quiver. 
 PacBio
@@ -93,29 +108,39 @@ Samtools stats with multiqc, along with plot-bamstats.
 
 [bamQC](https://github.com/jianhong/ATACseqQC/blob/devel/R/bamQC.R) from the well-maintained [ATACseqQC]{https://github.com/jianhong/ATACseqQC} calculates the [NRF, PBC1 and PBC2](https://www.encodeproject.org/data-standards/terms/#library).
 
+[phantompeakqualtools](https://www.encodeproject.org/software/phantompeakqualtools/) is so old and not maintained.
+
 **Peak-calling**
 
 Macs3 is well-maintained, with a good documentation, very present in litterature and as efficient as it is versatile. [Epic2](https://github.com/biocore-ntnu/epic2) is an implementation of [Sicer](https://pmc.ncbi.nlm.nih.gov/articles/PMC4152844/) that has given us good results when combined with macs3. Same goes for [Sicer2](https://github.com/zanglab/SICER2), with very similar results to epic2.
 
-- gopeaks
-- HMMpeak
-- SEACR
-- LanceOtron
+- [gopeaks](https://github.com/maxsonBraunLab/gopeaks) @yasharGoPeaksHistoneModification2022, not regularly maintained but could be stable ad working.
+
+- [SEACR](https://github.com/FredHutch/SEACR) @meersPeakCallingSparse2019, with a [website](https://seacr.fredhutch.org/) from a big institute. Not modified regularly but could be stable and functionning
+- [LanceOtron](https://github.com/LHentges/LanceOtron) @hentgesLanceOtronDeepLearning2022 AI peak-caller. Not regularly maintained but not abandoned, and has a [website](https://lanceotron.molbiol.ox.ac.uk/).
+
 - [FindPeak](https://vancouvershortr.sourceforge.net/) Not maintained
+- HEpeak @https://pubmed.ncbi.nlm.nih.gov/25917296/, not open source
 
 **QC Bam/Bed**
 ChIP-QC
 alternatives
 
-FrIP/RIP -> explain + diff histones
-SSD
-
 **Differential analysis**
-Diffbind seems best -> article
-We don't have Hi-C so only genes
-pygenometracks?
+[Diffbind](https://bioconductor.org/packages/devel/bioc/html/DiffBind.html) is very efficient and polyvalent @ederComprehensiveAssessmentDifferential2022 @steinhauserComprehensiveComparisonTools2016 and its creators, Rory Stark, is very present on [biostars](biostars.org) to answer user's questions.
 
 **Annotation**
 ChIPseeker > ChIPpeakanno ?
 HOMER...
+
+**Pipeline**
+[Snakemake](https://snakemake.readthedocs.io/en/stable/)
+
+[BioQueue](https://academic.oup.com/bioinformatics/article/33/20/3286/3870464)
+
+[NextFlow](https://www.nextflow.io/)
+
+[Common Workflow Language (CWL)](https://github.com/common-workflow-language/)
+
+[Ginko Bioworks](https://www.ginkgo.bio/resources/blog/ngs-data-pipeline-part-1) is more adapted for many short calculations rather than a few big calculations, so it is less interesting for this pipeline @WhyAreBioinformatics.
 

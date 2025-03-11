@@ -131,14 +131,3 @@ pygenometracks?
 ChIPseeker > ChIPpeakanno ?
 HOMER...
 
-**Pipeline**
-[Snakemake](https://snakemake.readthedocs.io/en/stable/)
-
-[BioQueue](https://academic.oup.com/bioinformatics/article/33/20/3286/3870464)
-
-[NextFlow](https://www.nextflow.io/)
-
-[Common Workflow Language (CWL)](https://github.com/common-workflow-language/)
-
-[Ginko Bioworks](https://www.ginkgo.bio/resources/blog/ngs-data-pipeline-part-1) is more adapted for many short calculations rather than a few big calculations, so it is less interesting for this pipeline @WhyAreBioinformatics.
-
