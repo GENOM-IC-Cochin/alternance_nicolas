@@ -12,4 +12,6 @@ https://www.protocols.io/view/cut-amp-tag-direct-for-whole-cells-with-cutac-x54v
 https://pubmed.ncbi.nlm.nih.gov/37604829/
 https://pubmed.ncbi.nlm.nih.gov/23187890/
 
+https://gitlab.pasteur.fr/hub/epeak 
+
 ## Articles to cite for the tools used

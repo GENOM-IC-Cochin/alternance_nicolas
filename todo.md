@@ -1,5 +1,8 @@
 - snakemake
-- R
+input
+snakefile, snakedep scripts, indep scripts with input
+
+- R mixomics and peak size (ORC)
 - qvalue
 
 - search tools

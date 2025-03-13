@@ -43,17 +43,13 @@ For narrow peaks, don't use the broad flag. For broad peaks, use --model and eit
 
 Second the height, strength of the peaks, adjusted with the q-value. A q-value too high will add many false positive, parasitic peaks, and a q-value too low will miss some true positives, adding false negatives.
 
-ChIP-seq broad: -q 0.01 --broad --nomodel @CallpeakMACS330. More stringent q-value to remove the noise.
-
-ChIP-seq narrow: -q 0.05 @CallpeakMACS3301. Less noise in narrow, so default q-value.
-
-CUT&Tag broad: -q 0.05 --broad --nomodel. No noise in CUT&Tag, so less stringent so as to not cut the peaks. Maybe even 0.1 for very broad and weak marks. 
-
-CUT&Tag narrow: -q 0.05. No noise in CUT&Tag, so less stringent.
-
-CUT&RUN broad: -q 0.05 --broad --nomodel. No noise in CUT&RUN, so less stringent so as to not cut the peaks. But not so much as going to 0.1.
-
-CUT&RUN narrow: -q 0.05 No noise in CUT&Tag, so less stringent.
+ChIP-seq broad: -q 0.01 --broad --nomodel @CallpeakMACS330. More stringent q-value to remove the noise.\
+ChIP-seq narrow: -q 0.05 @CallpeakMACS3301. Less noise in narrow, so default q-value.\
+CUT&Tag broad: -q 0.05 --broad --nomodel. No noise in CUT&Tag, so less stringent so as to not cut the peaks. Maybe even 0.1 for very broad and weak marks. \
+CUT&Tag narrow: -q 0.05. No noise in CUT&Tag, so less stringent. \
+CUT&RUN broad: -q 0.05 --broad --nomodel. No noise in CUT&RUN, so less stringent so as to not cut the peaks. But not so much as going to 0.1.\
+CUT&RUN narrow: -q 0.05 No noise in CUT&Tag, so less stringent. \
+ATAC-seq: 
 
 
 --extsize [fraglength] -c input or --nolambda -f BAMPE
