@@ -6,7 +6,7 @@ echo chipbroad
 listchip=($(ls *chip*.bam | grep -E "H3K9me3|H4K20me3|H3K27me3"))
 plotFingerprint -b ${listchip[*]} -plot deeptools/fingerprint_chipbroad.png -p 12 --smartLabels
 
-echo chipbarrow
+echo chipnarrow
 listchip=($(ls *chip*.bam | grep -E "H3K4me3|CTCF|ORC")) 
 plotFingerprint -b ${listchip[*]} -plot deeptools/fingerprint_chipnarrow.png -p 12 --smartLabels
 
