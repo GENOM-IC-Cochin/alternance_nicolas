@@ -34,7 +34,8 @@ The bam are already compressed and the bed are small enough that it isn't really
 **Fastq Quality Control**
 Criteria - Good github maintenance, good QC stat, good speed
 
-- fastQC - well maintained, good stats, good speed, https://github.com/s-andrews/FastQC
+- fastQC - well maintained, good stats, good speed, https://github.com/s-andrews/FastQC, see how they calculate duplication @NewWayLook @WhatDoesSequence @RevisitingFastQCRead
+
 - falco - well maintained, https://github.com/smithlabcode/falco
 - HTSeq - maintained, htseq-count good to count number of reads for each feature (peak) https://github.com/htseq/htseq
 - SolexaQA - maintained, https://solexaqa.sourceforge.net/ 
@@ -54,15 +55,15 @@ Criteria - Good github maintenance, good QC stat, good speed
 **Read trimming and filtering**
 Criteria - Good github maintenance, polyvalence, good speed
 
-- fastp https://github.com/OpenGene/fastp
+- fastp @chenFastpUltrafastAllinone2018b https://github.com/OpenGene/fastp, apparently faster than trimmomatic and cutadapt, see how they calculate duplication 
 - trimmomatic https://github.com/usadellab/Trimmomatic
 - cutadapt https://github.com/marcelm/cutadapt/
 
-- BBTools including bbduk https://jgi.doe.gov/data-and-tools/software-tools/bbtools/
-
-- SOAPnuke not maintained https://github.com/BGI-flexlab/SOAPnuke
-- alientrimmer not maintained https://gitlab.pasteur.fr/GIPhy/AlienTrimmer
+- SOAPnuke https://github.com/BGI-flexlab/SOAPnuke
+- alientrimmer https://gitlab.pasteur.fr/GIPhy/AlienTrimmer
 - trim galore wrapper of cutadapt and fastqc https://github.com/FelixKrueger/TrimGalore
+
+- BBTools including bbduk not maitained https://jgi.doe.gov/data-and-tools/software-tools/bbtools/
 - skewer not maintained https://github.com/relipmoc/skewer
 
 We use fastp to remove low quality reads, cut excess adapter (due to small reads), and cut the ChIP-seq size to 59, to have the same read length for all files.

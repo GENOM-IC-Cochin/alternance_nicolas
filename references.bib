@@ -50,11 +50,44 @@
   file = {/home/nicolas/Zotero/storage/G2EZB7EY/Amemiya et al. - 2019 - The ENCODE Blacklist Identification of Problematic Regions of the Genome.pdf}
 }
 
+@misc{ATACseqDataStandards,
+  title = {{{ATAC-seq Data Standards}} and {{Processing Pipeline}} -- {{ENCODE}}},
+  urldate = {2025-03-14},
+  howpublished = {https://www.encodeproject.org/atac-seq/},
+  file = {/home/nicolas/Zotero/storage/K5YFNDME/atac-seq.html}
+}
+
+@misc{busbyMbusbyComplexityByStartPosition2019,
+  title = {Mbusby/{{ComplexityByStartPosition}}},
+  author = {Busby, Michele},
+  year = {2019},
+  month = oct,
+  urldate = {2025-03-14},
+  abstract = {Creates a rarefaction curve to measure complexity in RNA Seq data using start position}
+}
+
 @misc{CallpeakMACS3301,
   title = {Callpeak --- {{MACS3}} 3.0.1 Documentation},
   urldate = {2025-03-03},
   howpublished = {https://macs3-project.github.io/MACS/docs/callpeak.html},
   file = {/home/nicolas/Zotero/storage/W2JS9X7M/callpeak.html}
+}
+
+@article{chenFastpUltrafastAllinone2018,
+  title = {Fastp: An Ultra-Fast All-in-One {{FASTQ}} Preprocessor},
+  shorttitle = {Fastp},
+  author = {Chen, Shifu and Zhou, Yanqing and Chen, Yaru and Gu, Jia},
+  year = {2018},
+  month = sep,
+  journal = {Bioinformatics},
+  volume = {34},
+  number = {17},
+  pages = {i884-i890},
+  issn = {1367-4803},
+  doi = {10.1093/bioinformatics/bty560},
+  urldate = {2025-03-14},
+  abstract = {Quality control and preprocessing of FASTQ files are essential to providing clean data for downstream analysis. Traditionally, a different tool is used for each operation, such as quality control, adapter trimming and quality filtering. These tools are often insufficiently fast as most are developed using high-level programming languages (e.g. Python and Java) and provide limited multi-threading support. Reading and loading data multiple times also renders preprocessing slow and I/O inefficient.We developed fastp as an ultra-fast FASTQ preprocessor with useful quality control and data-filtering features. It can perform quality control, adapter trimming, quality filtering, per-read quality pruning and many other operations with a single scan of the FASTQ data. This tool is developed in C++ and has multi-threading support. Based on our evaluation, fastp is 2--5 times faster than other FASTQ preprocessing tools such as Trimmomatic or Cutadapt despite performing far more operations than similar tools.The open-source code and corresponding instructions are available at https://github.com/OpenGene/fastp.},
+  file = {/home/nicolas/Zotero/storage/IWAQFPY7/Chen et al. - 2018 - fastp an ultra-fast all-in-one FASTQ preprocessor.pdf;/home/nicolas/Zotero/storage/CIT97SMF/5093234.html}
 }
 
 @article{chenFastpUltrafastAllinone2018b,
@@ -248,6 +281,20 @@
   urldate = {2025-03-11},
   abstract = {Genome sequencing experiments have revolutionized molecular biology by allowing researchers to identify important DNA-encoded elements genome wide. Regions where these elements are found appear as peaks in the analog signal of an assay's coverage track, and despite the ease with which humans can visually categorize these patterns, the size of many genomes necessitates algorithmic implementations. Commonly used methods focus on statistical tests to classify peaks, discounting that the background signal does not completely follow any known probability distribution and reducing the information-dense peak shapes to simply maximum height. Deep learning has been shown to be highly accurate for many pattern recognition tasks, on par or even exceeding human capabilities, providing an opportunity to reimagine and improve peak calling.We present the peak calling framework LanceOtron, which combines deep learning for recognizing peak shape with multifaceted enrichment calculations for assessing significance. In benchmarking ATAC-seq, ChIP-seq and DNase-seq, LanceOtron outperforms long-standing, gold-standard peak callers through its improved selectivity and near-perfect sensitivity.A fully featured web application is freely available from LanceOtron.molbiol.ox.ac.uk, command line interface via python is pip installable from PyPI at https://pypi.org/project/lanceotron/, and source code and benchmarking tests are available at https://github.com/LHentges/LanceOtron.Supplementary data are available at Bioinformatics online.},
   file = {/home/nicolas/Zotero/storage/XHBVXM8T/Hentges et al. - 2022 - LanceOtron a deep learning peak caller for genome sequencing experiments.pdf;/home/nicolas/Zotero/storage/5BY9QPYC/6648462.html}
+}
+
+@misc{heylIntroductionATACSeqData0000,
+  type = {Text},
+  title = {Introduction to {{ATAC-Seq}} Data Analysis},
+  author = {Heyl, Florian and Delisle, Lucille},
+  year = {16:03:22 +0000},
+  journal = {Galaxy Training Network},
+  publisher = {Galaxy Training Network},
+  urldate = {2025-03-14},
+  abstract = {\#\#\# Where does my data come from?  ![Low resolution image from a paper with two subfigures a and b. In A closed and open chromatin exists, then tn5 transposase attaches to open chromatin regions. these fragments are amplifiable and become amplified and sequenced. In subfigure B open chromatin is shown as two strands in black, with a common end in grey on both strands' both ends. Adapter 1 and 2 are attached to 5' ends. this is extended at 72{$^\circ$} for 5 minutes, PCR'd using barcoded primers, and then the final product is created for sequencing which has open chromatin regions, surrounded by a common end, and then the adapters with a barcode on adapter 2.](../../images/atac-seq/atac.jpg)   [*Buenrostro et al. 2013 Nat Methods*](https://doi.org/10.1002/0471142727.mb2129s109)   - Usage of hyperactive Tn5 transposase to insert sequencing adapters into open chromatin regions. - After adapter attachment the DNA is sheared by the Transposase itself.  ???  - ATAC-seq uses a transposase to insert...},
+  howpublished = {https://training.galaxyproject.org/training-material/topics/epigenetics/tutorials/atac-seq/slides-plain.html},
+  langid = {english},
+  file = {/home/nicolas/Zotero/storage/4THGPHFT/slides-plain.html}
 }
 
 @article{hossainMeierGorlinSyndromeMutations2012,
@@ -473,6 +520,13 @@
   file = {/home/nicolas/Zotero/storage/2I7Z3UKU/Nelson et al. - 2016 - Mapping H4K20me3 onto the chromatin landscape of senescent cells indicates a function in control of.pdf;/home/nicolas/Zotero/storage/JNRCZHAH/s13059-016-1017-x.html}
 }
 
+@misc{NewWayLook,
+  title = {A New Way to Look at Duplication in {{FastQC}} v0.11 {\textbar}},
+  urldate = {2025-03-14},
+  langid = {american},
+  file = {/home/nicolas/Zotero/storage/LHLW2KT2/a-new-way-to-look-at-duplication-in-fastqc-v0-11.html}
+}
+
 @article{nordinCUTRUNSuspectList2023,
   title = {The {{CUT}}\&{{RUN}} Suspect List of Problematic Regions of the Genome},
   author = {Nordin, Anna and Zambanini, Gianluca and Pagella, Pierfrancesco and Cant{\`u}, Claudio},
@@ -515,6 +569,24 @@
   copyright = {MIT},
   howpublished = {OpenGene - Open Source Genomics Toolbox},
   keywords = {adapter,bioinformatics,duplication,fastq,filter,filtering,illumina,merging,ngs,overlap,polyg,preprocessing,qc,quality,quality-control,sequencing,splitting,trimming,umi}
+}
+
+@article{ouATACseqQCBioconductorPackage2018,
+  title = {{{ATACseqQC}}: A {{Bioconductor}} Package for Post-Alignment Quality Assessment of {{ATAC-seq}} Data},
+  shorttitle = {{{ATACseqQC}}},
+  author = {Ou, Jianhong and Liu, Haibo and Yu, Jun and Kelliher, Michelle A. and Castilla, Lucio H. and Lawson, Nathan D. and Zhu, Lihua Julie},
+  year = {2018},
+  month = mar,
+  journal = {BMC Genomics},
+  volume = {19},
+  pages = {169},
+  issn = {1471-2164},
+  doi = {10.1186/s12864-018-4559-3},
+  urldate = {2025-03-14},
+  abstract = {Background ATAC-seq (Assays for Transposase-Accessible Chromatin using sequencing) is a recently developed technique for genome-wide analysis of chromatin accessibility. Compared to earlier methods for assaying chromatin accessibility, ATAC-seq is faster and easier to perform, does not require cross-linking, has higher signal to noise ratio, and can be performed on small cell numbers. However, to ensure a successful ATAC-seq experiment, step-by-step quality assurance processes, including both wet lab quality control and in silico quality assessment, are essential. While several tools have been developed or adopted for assessing read quality, identifying nucleosome occupancy and accessible regions from ATAC-seq data, none of the tools provide a comprehensive set of functionalities for preprocessing and quality assessment of aligned ATAC-seq datasets. Results We have developed a Bioconductor package, ATACseqQC, for easily generating various diagnostic plots to help researchers quickly assess the quality of their ATAC-seq data. In addition, this package contains functions to preprocess aligned ATAC-seq data for subsequent peak calling. Here we demonstrate the utilities of our package using 25 publicly available ATAC-seq datasets from four studies. We also provide guidelines on what the diagnostic plots should look like for an ideal ATAC-seq dataset. Conclusions This software package has been used successfully for preprocessing and assessing several in-house and public ATAC-seq datasets. Diagnostic plots generated by this package will facilitate the quality assessment of ATAC-seq data, and help researchers to evaluate their own ATAC-seq experiments as well as select high-quality ATAC-seq datasets from public repositories such as GEO to avoid generating hypotheses or drawing conclusions from low-quality ATAC-seq experiments. The software, source code, and documentation are freely available as a Bioconductor package at https://bioconductor.org/packages/release/bioc/html/ATACseqQC.html. Electronic supplementary material The online version of this article (10.1186/s12864-018-4559-3) contains supplementary material, which is available to authorized users.},
+  pmcid = {PMC5831847},
+  pmid = {29490630},
+  file = {/home/nicolas/Zotero/storage/RQIIJX49/Ou et al. - 2018 - ATACseqQC a Bioconductor package for post-alignment quality assessment of ATAC-seq data.pdf}
 }
 
 @article{parkChIPSeqAdvantages2009,
@@ -561,6 +633,13 @@
   urldate = {2025-03-06},
   howpublished = {https://www.animalgenome.org/bioinfo/resources/manuals/RepeatMasker.html},
   file = {/home/nicolas/Zotero/storage/NTLHREMV/RepeatMasker.html}
+}
+
+@misc{RevisitingFastQCRead,
+  title = {Revisiting the {{FastQC}} Read Duplication Report},
+  urldate = {2025-03-14},
+  howpublished = {https://www.biostars.org/p/107402/},
+  file = {/home/nicolas/Zotero/storage/8MHCSY2E/107402.html}
 }
 
 @article{skeneEfficientTargetedNuclease2017,
@@ -665,6 +744,13 @@
   file = {/home/nicolas/Zotero/storage/K9DKZMDY/uppercase-vs-lowercase-letters-in-reference-genome_mjart2205221080_889.html}
 }
 
+@misc{WhatDoesSequence,
+  title = {So {{What Does The Sequence Duplication Rate Really Mean In A Fastqc Report}}},
+  urldate = {2025-03-14},
+  howpublished = {https://www.biostars.org/p/83842/},
+  file = {/home/nicolas/Zotero/storage/A2FH4ET2/83842.html}
+}
+
 @misc{WhyAreBioinformatics,
   title = {Why Are Bioinformatics Workflows Different? {\textbar} {{Deep Origin}}},
   shorttitle = {Why Are Bioinformatics Workflows Different?},
@@ -690,6 +776,23 @@
   urldate = {2025-03-11},
   abstract = {Assay of Transposase Accessible Chromatin sequencing (ATAC-seq) is widely used in studying chromatin biology, but a comprehensive review of the analysis tools has not been completed yet. Here, we discuss the major steps in ATAC-seq data analysis, including pre-analysis (quality check and alignment), core analysis (peak calling), and advanced analysis (peak differential analysis and annotation, motif enrichment, footprinting, and nucleosome position analysis). We also review the reconstruction of transcriptional regulatory networks with multiomics data and highlight the current challenges of each step. Finally, we describe the potential of single-cell ATAC-seq and highlight the necessity of developing ATAC-seq specific analysis tools to obtain biologically meaningful insights.},
   file = {/home/nicolas/Zotero/storage/C2GR29XN/Yan et al. - 2020 - From reads to insight a hitchhiker’s guide to ATAC-seq data analysis.pdf;/home/nicolas/Zotero/storage/973SPGR4/s13059-020-1929-3.html}
+}
+
+@article{yanReadsInsightHitchhikers2020a,
+  title = {From Reads to Insight: A Hitchhiker's Guide to {{ATAC-seq}} Data Analysis},
+  shorttitle = {From Reads to Insight},
+  author = {Yan, Feng and Powell, David R. and Curtis, David J. and Wong, Nicholas C.},
+  year = {2020},
+  month = feb,
+  journal = {Genome Biology},
+  volume = {21},
+  number = {1},
+  pages = {22},
+  issn = {1474-760X},
+  doi = {10.1186/s13059-020-1929-3},
+  urldate = {2025-03-14},
+  abstract = {Assay of Transposase Accessible Chromatin sequencing (ATAC-seq) is widely used in studying chromatin biology, but a comprehensive review of the analysis tools has not been completed yet. Here, we discuss the major steps in ATAC-seq data analysis, including pre-analysis (quality check and alignment), core analysis (peak calling), and advanced analysis (peak differential analysis and annotation, motif enrichment, footprinting, and nucleosome position analysis). We also review the reconstruction of transcriptional regulatory networks with multiomics data and highlight the current challenges of each step. Finally, we describe the potential of single-cell ATAC-seq and highlight the necessity of developing ATAC-seq specific analysis tools to obtain biologically meaningful insights.},
+  file = {/home/nicolas/Zotero/storage/S3S5YZRN/Yan et al. - 2020 - From reads to insight a hitchhiker’s guide to ATAC-seq data analysis.pdf;/home/nicolas/Zotero/storage/WWY3LNP5/s13059-020-1929-3.html}
 }
 
 @article{yaoBioQueueNovelPipeline2017a,

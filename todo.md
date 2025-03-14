@@ -1,6 +1,9 @@
 - snakemake
-input
-snakefile, snakedep scripts, indep scripts with input
+samplesheet for the samples ?
+rules
+snakefile
+config
+- single vs pair end and broad vs narrow : how to run different rules on different files ? Just run twice the pipeline ? Once on narrow, once on broad ? Or run a script that will take it into account, for mapping, peak-calling (by taking config or in the filename ?)
 
 - R mixomics and peak size (ORC)
 - qvalue

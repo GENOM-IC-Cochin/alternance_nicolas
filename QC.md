@@ -30,6 +30,7 @@ Superior to 80%.
 
 ## Duplication rate
 CUT&Tag is more prone to duplication rates then CUT&RUN @ChIPseqVsCUTRUN. 
+Fastp caculates duplication rate for paired-end better than fastqc @chenFastpUltrafastAllinone2018.
 
 ## Non-redundant fraction (NRF), PCR Bottlenecking Coefficient 1&2 (PBC 1&2): bamQC (R: ATACseqQC)
 PBC1=M1/MDISTINCT where
