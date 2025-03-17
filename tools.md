@@ -92,7 +92,7 @@ An alternative for simple DNA read alignement would be [BWA](https://github.com/
 **bam cleaning**
 Criteria - Good github maintenance, good speed, remove duplicates and low-quality reads or bad alignments
 
-We use grep on the BAM to remove unwanted chromosomes.
+We use grep on the SAM to remove unwanted chromosomes.
 
 - Picard doesn't parallelise, (samtool dev saying picard is better because it takes into account more situations)
 - Samtools can paralellize so it is much faster
