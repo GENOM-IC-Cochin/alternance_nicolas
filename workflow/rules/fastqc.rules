@@ -1,5 +1,0 @@
-rule fastqc:
-    input:
-        fastq = fastqc_input_fastq
-    output:
-        
