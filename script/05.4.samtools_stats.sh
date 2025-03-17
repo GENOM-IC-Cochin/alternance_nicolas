@@ -1,5 +1,5 @@
-echo START samtools QC
-cd /datas/PROJETS/2020/NGS20-001-chip3/BAM
+source config.sh
+cd $work_dir/BAM
 
 listbam=($(ls *.bam))
 len=${#listbam[*]}
