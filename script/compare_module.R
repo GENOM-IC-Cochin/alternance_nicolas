@@ -151,20 +151,6 @@ convert_ids_to_symbols<- function(gene_ids, from_type = "ENTREZID", to_type = "S
   return(gene_info[[to_type]])
 }
 
-## function to add the annotation to a Grange (in: grange, out: df)
-add_anno <- function(bedObj){
-  if(class(bedObj)=="data.frame"){
-    bedObj <- GRanges(bedObj)
-  }
-  annoObj <- annotatePeak(bedObj, TxDb = txdb)
-  annodf <- annoObj%>% 
-    as.data.frame()%>%
-    mutate(simpleanno=simplify_anno(annotation))%>%
-    mutate(symbol=entrezid2symbol(geneId))
-    # mutate(symbol=convert_entrez_to_symbol_biomart(geneId))
-    # mutate(symbol=geneid2symbol(geneId))
-  return(annodf)
-}
 
 ## function to get barplot of frip from a list of bamfiles and bedfiles
 barplot_frip <- function(bamfiles, bedfiles){
