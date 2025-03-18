@@ -2,6 +2,7 @@ library(DiffBind, quietly = TRUE, warn.conflicts = FALSE, verbose = FALSE)
 library(stringr, quietly = TRUE, warn.conflicts = FALSE, verbose = FALSE)
 library(R2HTML, quietly = TRUE, warn.conflicts = FALSE, verbose = FALSE)
 library(stringr)
+source('epipipe_module.R')
 source('~/projects/NGS20-001-chip3/script/compare_module.R')
 setwd("/datas/PROJETS/2020/NGS20-001-chip3/BAM")
 

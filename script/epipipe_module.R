@@ -1,0 +1,204 @@
+library(clusterprofiler)
+library(trackviewer)
+library(org.Hs.eg.db)
+library(TxDb.Hsapiens.UCSC.hg38.knownGene)
+
+## GENE ANALYSIS ======================
+## KEGG, Reactome, DO, GO, Hallmark
+
+## function to add the annotation to a Grange (in: grange, out: df)
+add_anno <- function(bedObj){
+  if(class(bedObj)=="data.frame"){
+    bedObj <- GRanges(bedObj)
+  }
+  annoObj <- annotatePeak(bedObj, TxDb = txdb)
+  annodf <- annoObj%>% 
+    as.data.frame()%>%
+    mutate(simpleanno=simplify_anno(annotation))%>%
+    mutate(symbol=entrezid2symbol(geneId))
+    # mutate(symbol=convert_entrez_to_symbol_biomart(geneId))
+    # mutate(symbol=geneid2symbol(geneId))
+  return(annodf)
+}
+
+
+entrezid2symbol <- function(entrezid){ ## clusterProfiler and org.Hs.eg.db
+  dico = bitr(entrezid, fromType = "ENTREZID", toType = "SYMBOL", OrgDb = org.Hs.eg.db, drop = F) # get unique symbol
+  df = data.frame(ENTREZID=entrezid)
+  res = left_join(df, dico, by="ENTREZID") # put them in front of all the entrezid
+  return(res$SYMBOL)
+}
+symbol2entrezid <- function(symbol){ ## clusterProfiler and org.Hs.eg.db
+  dico = bitr(symbol, fromType = "SYMBOL", toType = "ENTREZID", OrgDb = org.Hs.eg.db, drop = F) # get unique symbol
+  df = data.frame(SYMBOL=symbol)
+  res = left_join(df, dico, by="SYMBOL") # put them in front of all the entrezid
+  return(res$ENTREZID)
+}
+
+# Volcano plot from a df genename:log2foldchange:pvalue
+volcano_genes <- function(genesymbol,logfold,pvalue, title, 
+                          show_genes=-1, fold_threshold=0.6, pvalue_threshold=0.5){
+  df <- data.frame(genesymbol, logfold, pvalue)%>%
+    mutate(logpval=(-log(pvalue, 10)))
+  df$diffexpressed <- "NO"
+  df$diffexpressed[df$logfold > fold_threshold & 
+                     df$pvalue < pvalue_threshold] <- "UP"
+  df$diffexpressed[df$logfold < -fold_threshold & 
+                     df$pvalue < pvalue_threshold] <- "DOWN"
+  
+  if(show_genes>=0){ ## take the first few genes
+    df$label <- NA
+    df_sorted <- df[order(df$logpval,decreasing = T), ]  # Sort by p-value (logpval)
+    top_10_genes_symbol <- unique(df_sorted$genesymbol)[1:show_genes]
+    df$label[df$genesymbol %in% top_10_genes_symbol] <- df$genesymbol[df$genesymbol %in% top_10_genes_symbol]
+  } else{
+    df$label <- genesymbol
+  }
+  
+  ggObj = ggplot(df, aes(x=logfold, y=logpval, label=label,text = pvalue)) + 
+    geom_point(aes(col=diffexpressed))+
+    paletteer::scale_color_paletteer_d("nbapalettes::celtics")+
+    # geom_text(color="#BA0C2FFF", show.legend = F, nudge_y = 1)+
+    ylab("-log10(pvalue)")+
+    xlab('log2FoldChange')+
+    labs(color=str_wrap('Differentially expressed', width = 10))+
+    ggtitle(title)+
+    # ggCyberPunk::theme_cyberpunk(legend.position = "right") +
+    # theme_classic() +
+    # theme_dark() +
+    theme_light()
+    # theme_gray() +
+    theme(axis.title.y = element_text(angle = 90, vjust = 0.5, hjust = 0.5))
+  
+  if(show_genes>=0){
+    ggObj = ggObj+
+      geom_text(color="#BA0C2FFF", show.legend = F, nudge_y = 1)
+  } else{
+    ggObj = ggObj%>%
+      ggplotly(tooltip = c("label","logfold","logpval","pvalue","diffexpressed"))
+  }
+  # print(df)
+  return(ggObj)
+}
+
+enrich_barplot = function(enrich_results, title, subtitle, n=15, paletheme = "ggthemes::Sunset-Sunrise Diverging"){
+  df = as.data.frame(enrich_results)%>%
+    mutate(Description = str_wrap(Description, width = 20))%>%
+    head(.,n)
+  
+  ## here use pvalue or p.adjust in reorder, fill and label
+  ggobj = ggplot(df, aes(x = reorder(Description, -pvalue), y = Count, fill = pvalue, label = format(pvalue, scientific=T, digits=3))) +
+    geom_bar(stat = "identity") +
+    coord_flip() +
+    labs(title = title, x = "Pathway", y = "Count", subtitle = subtitle) +
+    geom_text(color="black") +
+    paletteer::scale_fill_paletteer_c(paletheme, direction=-1)
+  return(ggobj)
+}
+
+enrich_analysis = function(entrezid, title='RNA-seq', n=15, paletheme = "ggthemes::Sunset-Sunrise Diverging"){
+  # kegg
+  kegg_enrich <- enrichKEGG(gene = entrezid, organism = "hsa", 
+                            pAdjustMethod = "BH", qvalueCutoff = 0.05)
+  kegg_barplot = enrich_barplot(kegg_enrich, 'KEGG Pathway Enrichment', paste0(title, ' AJ vs EF10'), n=n, paletheme = paletheme)
+  ggsave(paste0('analysis/', title, '_kegg.png'), plot = kegg_barplot, height = 7, width = 7)
+  
+  # reactome
+  reactome_enrich <- enrichPathway(gene = entrezid, 
+                                   pAdjustMethod = "BH", qvalueCutoff = 0.05)
+  reactome_barplot = enrich_barplot(reactome_enrich, 'Enrich Pathway Enrichment', 
+                                    paste0(title, ' AJ vs EF10'), n=n, paletheme = paletheme)
+  ggsave(paste0('analysis/', title, '_reactome.png'), plot = reactome_barplot, height = 7, width = 7)
+  
+  # disease ontology
+  do_enrich <- enrichDO(gene = entrezid, pAdjustMethod = "BH", qvalueCutoff = 0.05)
+  do_barplot = enrich_barplot(do_enrich, 'Disease Ontology', 
+                              paste0(title, ' AJ vs EF10'), n=n, paletheme = paletheme)
+  ggsave(paste0('analysis/', title, '_do.png'), plot = do_barplot, height = 7, width = 7)
+  
+  # gene ontology biological processes
+  go_bp_enrich <- enrichGO(gene = entrezid, OrgDb = org.Hs.eg.db, 
+                           ont = "BP", pAdjustMethod = "BH", qvalueCutoff = 0.05, )
+  go_bp_barplot = enrich_barplot(go_bp_enrich, 'Gene Ontology : Biological Processes', 
+                                 paste0(title, ' AJ vs EF10'), n=n, paletheme = paletheme)
+  ggsave(paste0('analysis/', title, '_go_bp.png'), plot = go_bp_barplot, height = 7, width = 7)
+  # gene ontology molecular functions
+  go_mf_enrich <- enrichGO(gene = entrezid, OrgDb = org.Hs.eg.db, 
+                           ont = "MF", pAdjustMethod = "BH", qvalueCutoff = 0.05)
+  go_mf_barplot = enrich_barplot(go_mf_enrich, 'Gene Ontology : Molecular Functions', 
+                                 paste0(title, ' AJ vs EF10'), n=n, paletheme = paletheme)
+  ggsave(paste0('analysis/', title, '_go_mf.png'), plot = go_mf_barplot, height = 7, width = 7)
+  # gene ontology cellular compartment
+  go_cc_enrich <- enrichGO(gene = entrezid, OrgDb = org.Hs.eg.db, 
+                           ont = "CC", pAdjustMethod = "BH", qvalueCutoff = 0.05)
+  go_cc_barplot = enrich_barplot(go_cc_enrich, 'Gene Ontology : Cellular Compartment', 
+                                 paste0(title, ' AJ vs EF10'), n=n, paletheme = paletheme)
+  ggsave(paste0('analysis/', title, '_go_cc.png'), plot = go_cc_barplot, height = 7, width = 7)
+  
+  #hallmark
+  hallmark_sets <- msigdbr(species = "Homo sapiens", category = "H")
+  hallmark_sets_list <- split(hallmark_sets$gene_symbol, hallmark_sets$gs_name)
+  term2gene_df <- data.frame(
+    gs_name = rep(names(hallmark_sets_list), sapply(hallmark_sets_list, length)),
+    gene_symbol = unlist(hallmark_sets_list)
+  )
+  symbol = mapIds(org.Hs.eg.db, as.character(entrezid), "SYMBOL", "ENTREZID", multiVals = 'first')
+  hallmark_enrich <- enricher(gene = symbol, TERM2GENE = term2gene_df, 
+                              pAdjustMethod = "BH", qvalueCutoff = 0.05)%>%
+    mutate(Description = gsub("_", " ", Description))
+  print(hallmark_enrich)
+  hallmark_barplot = enrich_barplot(hallmark_enrich, 'Hallmark', 
+                                    paste0(title, ' AJ vs EF10'), n=n, paletheme = paletheme)
+  ggsave(paste0('analysis/', title, '_hallmark.png'), plot = hallmark_barplot, height = 7, width = 7)
+}
+
+## ggplot scatter function
+scattergg_compare = function(pvalue1, pvalue2, log2FC1, log2FC2, label1, label2, 
+                             hgnc_symbol, title, threshold=0.05){
+  df = data.frame(pvalue1=pvalue1, pvalue2=pvalue2, log2FC1=log2FC1,
+                  log2FC2=log2FC2, hgnc_symbol=hgnc_symbol)
+  # print(df)
+  scattergg = ggplot(df%>%filter(pvalue2<threshold & pvalue1<threshold), 
+                     aes(x=log2FC1, y=log2FC2, 
+                         col=pvalue2, text=hgnc_symbol))+
+    geom_point(aes(size=pvalue1)) +
+    geom_smooth(method = "lm", se = FALSE, col = "black") +
+    labs(x=paste0(label1,' logFC'), y=paste0(label2,' logFC'), 
+         color=paste0(label2, ' pvalue'), size=paste0(label1, ' pvalue'),
+         title=title) +
+    
+    paletteer::scale_color_paletteer_c("ggthemes::Sunset-Sunrise Diverging", 
+                                       direction = -1) +
+    ggCyberPunk::theme_cyberpunk(legend.position = "right") +
+    theme(axis.title.y = element_text(angle = 90, vjust = 0.5, hjust = 0.5))
+  return(scattergg)
+}
+
+plotroi_trackviewer = function(grangepath='diffbind/H3K4me3_report.bed', chr='chr15', 
+                               start=92393000, end=92395700, title="Track", fast=FALSE){
+  roi <- GRanges(seqnames = chr, IRanges(start = start, end = end))
+  
+  gr = import.bed(grangepath)
+  subset_gr <- gr[gr %over% roi]
+  print(length(subset_gr))
+  peak_track <- DataTrack(subset_gr, genome = 'hg38', name = "Peaks", 
+                          type = "histogram", col = "blue", ylim = c(0, 1))
+
+  if(fast){
+    txdb <- TxDb.Hsapiens.UCSC.hg38.knownGene
+    all_genes <- GenomicFeatures::genes(txdb)
+    db_gene <- all_genes[all_genes %over% roi]
+  } else {db_gene = TxDb.Hsapiens.UCSC.hg38.knownGene}
+
+  gene_track <- GeneRegionTrack(db_gene, chromosome = chr, name = 'Genes',
+                                from = start, to = end,
+                                showId = T, # Show gene names
+                                fontcolor = "black", # Color of gene names
+                                fontsize = 10,  # Font size of gene names
+                                geneSymbol = TRUE,
+                                transcriptAnnotation='symbol') # show symbol not transcript ensemblid
+  gtrack <- GenomeAxisTrack()
+  itrack <- IdeogramTrack(genome = 'hg38', chromosome = chr) ## needs internet connection
+  return(plotTracks(list(peak_track, gene_track, gtrack, itrack),
+             from = start, to = end, main = title))
+}
