@@ -8,8 +8,8 @@ codeforparallel = function(bamfile){
   return(bamQC(bamfile = bamfile, index = paste0(bamfile,".bai"),outPath = NULL))
 }
 
-setwd("/datas/PROJETS/2020/NGS20-001-chip3/MAP/markdup")
-nThreads <- 6
+setwd("/datas/PROJETS/2025/NGS25-032/MAP/markdup")
+nThreads <- 12
 
 bamFiles <- list.files(getwd(), full.names = FALSE, pattern = "bam$")
 print(bamFiles)

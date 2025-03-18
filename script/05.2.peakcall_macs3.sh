@@ -1,4 +1,4 @@
-source config.sh
+bash config.sh
 cd $work_dir/BAM
 output_dir=../BED/macs3
 format=BAMPE

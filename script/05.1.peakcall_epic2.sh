@@ -1,4 +1,4 @@
-#source config.sh
+source ./config.sh
 cd $work_dir/BAM
 output_dir=../BED/epic2
 

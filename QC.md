@@ -4,13 +4,10 @@ csl: briefings-in-bioinformatics.csl
 ---
 
 ## Tapestation / Bioanalyseur
-**Interpretation**
 ChIP-seq
 CUT&RUN
 CUT&Tag
 ATAC-seq
-
-**How it works**
 
 ## Number of reads: fastqc + multiQC
 More reads are necessay for weaker and broader marks.\
@@ -26,7 +23,13 @@ GC content depends on the species studied, but there is also some variation insi
 The quality scores are calculated during the sequencing. Fastp removes low-quality reads with default parameters. A high %PF indicates a high number of reads that passed the quality filter.
 
 ## Mapping rate: bowtie2
-Superior to 80%. 
+Superior to 80%, but best is superior to 95%
+
+## Fragment size
+In ATAC-seq: 
+- nucleosome-free (<147)
+- mononucleosome (147< mn <294)
+
 
 ## Duplication rate
 CUT&Tag is more prone to duplication rates then CUT&RUN @ChIPseqVsCUTRUN. 

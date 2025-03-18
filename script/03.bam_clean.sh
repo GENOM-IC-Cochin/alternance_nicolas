@@ -13,7 +13,7 @@ do
     tmpbam3=../tmp/${sam/.sam/.3csort.bam}
     bammarkdup=../markdup/${sam/.sam/.markdup.bam}
     bamrmdup=../rmdup/${sam/.sam/.rmdup.bam}
-    cleanbam=../../BAM/${bamrmdup/.rmdup.bam/.bam}
+    cleanbam=../../BAM/${sam/.sam/.bam}
     stats=../markdup/stats/${sam/.sam/_dup.stats}
     # if [[ -f $bamrmdup ]]; then ## if the processing on this file is done, 
     #     echo $(($i+1)) / $len : $sam already processed

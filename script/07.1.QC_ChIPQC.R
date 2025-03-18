@@ -18,7 +18,7 @@ bedfiles = unlist(lapply(bamfiles, FUN=function(bam){
   Peaks = paste0("../BED/",str_extract(bam, ".*(?=\\.bam$)"),".bed")
   return(Peaks)}))
 bedverif <- unlist(lapply(bedfiles, file.exists))
-print('bedfiles not found :')
+print('bedfiles in list but not in directory :')
 print(bedfiles[!bedverif])
 
 samples = data.frame("SampleIDs" = sample_id,
@@ -40,10 +40,9 @@ print(chipObj)
 save(chipObj, file = 'diffbind/chipObj.Rdata')
 
 print("writing the report")
-namefolder = "ChIPQC"
-dir.create(namefolder)
-namereport ="ChIPQCreport"
-ChIPQCreport(chipObj, reportName=namereport, reportFolder = namefolder)
+dir.create('ChIPQC')
+report = ChIPQCreport(chipObj, reportName='ChIPQCreport', reportFolder = 'ChIPQC')
+save(chipreport, file = 'diffbind/chipreport.Rdata')
 
 print("JOB DONE ChIPQC")
 

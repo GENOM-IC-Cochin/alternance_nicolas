@@ -1,12 +1,11 @@
 library(ChIPseeker)
 library(stringr)
 library(ReactomePA)
-# library(clusterProfiler)
+library(clusterProfiler)
 library(TxDb.Hsapiens.UCSC.hg38.knownGene)
 
 setwd(dir = "/datas/PROJETS/2020/NGS20-001-chip/BED/")
 bedfiles = as.list(list.files(path = ".", pattern = "\\peaks.narrowPeak$"))
-# test = c("H3K4me3_AJ_Rep1_R1_peaks.narrowPeak", "H3K4me3_AJ_Rep2_R1_peaks.narrowPeak")
 index = str_extract(string = bedfiles, pattern = "^.*(?=_)")
 names(bedfiles) = index
 txdb = TxDb.Hsapiens.UCSC.hg38.knownGene
@@ -19,11 +18,11 @@ save(peakannolist, file = "peakannolist.Rdata")
 
 png(filename = "annoBar.png", width = "3072", height = "1728")
 plotAnnoBar(peakannolist)
-
 dev.off()
 
 png(filename = "distToTSS.png", width = "3072", height = "1728")
 plotDistToTSS(peakannolist)
+dev.off()
 
 # png(filename = "upsetplot.png", width = "3072", height = "1728")
 # upsetplot(peakannolist, vennpie = TRUE)

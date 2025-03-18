@@ -11,7 +11,7 @@ do
 	f2=${listR2[$i]}
 	f1=${f2/R2/R1}
 	echo $(($i+1)) / $len : Starting bowtie2 mapping on $f1 and $f2
-	bowtie2 --threads 24 --trim3 1 -N 1 --very-sensitive --no-unal --seed 4\
+	bowtie2 --threads 24 --trim3 1 -N 1 --very-sensitive --no-unal --seed 4 \
 	-x ../hg38 -1 $f1 -2 $f2 \
 	-S $output_dir/${f1/_R1.clean.fastq.gz/.sam}
 
