@@ -16,7 +16,7 @@ format=BAMPE
 #         if [[ $(echo $bam | grep -icE "H3K9me3|H4K20me3|H3K27me3") -eq 1 ]]; then
 #             echo broad
 #             macs3 callpeak -t $bam -f $format --outdir $output_dir \
-#             -n ${bam/.bam/} -g hs --qvalue 0.01 --broad --broad-cutoff 0.1 -c $input
+#             -n ${bam/.bam/} -g hs --qvalue 0.01 --broad --broad-cutoff 0.1 -c $input --nomodel
 #         elif [[ $(echo $bam | grep -icE "H3K4me3|CTCF|ORC") -eq 1 ]]; then
 #             echo narrow
 #             macs3 callpeak -t $bam -c $input -f BAM --outdir $output_dir \
@@ -35,11 +35,11 @@ do
     if [[ $(echo $bam | grep -icE "H3K9me3|H4K20me3|H3K27me3") -eq 1 ]]; then
         echo broad
         macs3 callpeak -t $bam -f $format --outdir $output_dir \
-        -n ${bam/.bam/} -g hs --qvalue 1e-5 --nolambda --broad --broad-cutoff 0.1
+        -n ${bam/.bam/} -g hs --qvalue 0.01 --nolambda --broad --broad-cutoff 0.1 --nomodel
     elif [[ $(echo $bam | grep -icE "H3K4me3|CTCF|ORC") -eq 1 ]]; then 
         echo narrow
         macs3 callpeak -t $bam -f BAMPE --outdir $output_dir \
-        -n ${bam/.bam/} -g hs --qvalue 1e-5 --nolambda
+        -n ${bam/.bam/} -g hs --qvalue 0.05 --nolambda
     fi
     echo "done" : $(date)
 done

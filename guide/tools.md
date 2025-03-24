@@ -15,7 +15,7 @@ samtools 1.19 - Using htslib 1.19 - Copyright (C) 2023 Genome Research Ltd.
 openjdk 17.0.6-ea 2023-01-17 LTS - OpenJDK Runtime Environment (Red_Hat-17.0.6.0.9-0.3.ea.el8) (build 17.0.6-ea+9-LTS) - OpenJDK 64-Bit Server VM (Red_Hat-17.0.6.0.9-0.3.ea.el8) (build 17.0.6-ea+9-LTS, mixed mode, sharing)
 
 
-After long reads are generated from the PacBio, we assemble them using the Falcon algorithm followed by error correction using Quiver. 
+"After long reads are generated from the PacBio, we assemble them using the Falcon algorithm followed by error correction using Quiver. "
 PacBio
 Falcon
 Quiver
@@ -109,7 +109,11 @@ Samtools stats with multiqc, along with plot-bamstats.
 
 [bamQC](https://github.com/jianhong/ATACseqQC/blob/devel/R/bamQC.R) from the well-maintained [ATACseqQC]{https://github.com/jianhong/ATACseqQC} calculates the [NRF, PBC1 and PBC2](https://www.encodeproject.org/data-standards/terms/#library).
 
-[phantompeakqualtools](https://www.encodeproject.org/software/phantompeakqualtools/) is so old and not maintained.
+fragSizeDist, also from ATACseqQC, to calculate the fragment size distribution, very useful in CUT&Tag, CUT&RUN, and ATAC-seq (nucleosomes).
+
+[phantompeakqualtools](https://www.encodeproject.org/software/phantompeakqualtools/) is old and not maintained, but still used sometimes.
+
+
 
 **Peak-calling**
 

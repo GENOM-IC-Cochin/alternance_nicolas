@@ -2,3 +2,5 @@ pixi.lock
 .pixi
 .DS_Store
 old/
+.Rproj.user
+renv/

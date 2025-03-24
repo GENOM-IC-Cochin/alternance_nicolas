@@ -1,5 +1,5 @@
-- 100% mapped on samtools -> unmapped chr ?
-- R mixomics and peak size (ORC)
+- R mixomics -> libRlapack error
+- R peak size (ORC)
 - qvalue
 
 - search tools

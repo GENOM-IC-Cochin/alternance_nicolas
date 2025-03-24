@@ -1,17 +1,32 @@
-library(clusterprofiler)
-library(trackviewer)
+library(clusterProfiler)
+library(DOSE)
+library(msigdbr)
+library(msigdbdf)
+
+library(trackViewer)
 library(org.Hs.eg.db)
 library(TxDb.Hsapiens.UCSC.hg38.knownGene)
+library(ChIPseeker)
+library(dplyr)
+
+library(ggplot2)
+library(paletteer)
 
 ## GENE ANALYSIS ======================
 ## KEGG, Reactome, DO, GO, Hallmark
+
+## function input a string annotation and output the simple annotation
+simplify_anno <- function(annotation){
+  simpleanno <- str_extract(annotation, ".*(?= \\(.*\\))|.*")
+  return(simpleanno)
+}
 
 ## function to add the annotation to a Grange (in: grange, out: df)
 add_anno <- function(bedObj){
   if(class(bedObj)=="data.frame"){
     bedObj <- GRanges(bedObj)
   }
-  annoObj <- annotatePeak(bedObj, TxDb = txdb)
+  annoObj <- annotatePeak(bedObj, TxDb = TxDb.Hsapiens.UCSC.hg38.knownGene)
   annodf <- annoObj%>% 
     as.data.frame()%>%
     mutate(simpleanno=simplify_anno(annotation))%>%
@@ -96,47 +111,53 @@ enrich_barplot = function(enrich_results, title, subtitle, n=15, paletheme = "gg
   return(ggobj)
 }
 
-enrich_analysis = function(entrezid, title='RNA-seq', n=15, paletheme = "ggthemes::Sunset-Sunrise Diverging"){
+enrich_analysis = function(entrezid, title='', subtitle='', n=15, out_dir = 'analysis', paletheme = "ggthemes::Sunset-Sunrise Diverging"){
+  if (!dir.exists(out_dir)) {
+    dir.create(out_dir)
+  } else {
+    print(paste0(out_dir,' exists'))
+  }
+  
   # kegg
   kegg_enrich <- enrichKEGG(gene = entrezid, organism = "hsa", 
                             pAdjustMethod = "BH", qvalueCutoff = 0.05)
-  kegg_barplot = enrich_barplot(kegg_enrich, 'KEGG Pathway Enrichment', paste0(title, ' AJ vs EF10'), n=n, paletheme = paletheme)
-  ggsave(paste0('analysis/', title, '_kegg.png'), plot = kegg_barplot, height = 7, width = 7)
+  kegg_barplot = enrich_barplot(kegg_enrich, 'KEGG Pathway Enrichment', paste0(title, subtitle), n=n, paletheme = paletheme)
+  ggsave(paste0(out_dir, '/', title, '_kegg.png'), plot = kegg_barplot, height = 7, width = 7)
   
   # reactome
   reactome_enrich <- enrichPathway(gene = entrezid, 
                                    pAdjustMethod = "BH", qvalueCutoff = 0.05)
   reactome_barplot = enrich_barplot(reactome_enrich, 'Enrich Pathway Enrichment', 
-                                    paste0(title, ' AJ vs EF10'), n=n, paletheme = paletheme)
-  ggsave(paste0('analysis/', title, '_reactome.png'), plot = reactome_barplot, height = 7, width = 7)
+                                    paste0(title, subtitle), n=n, paletheme = paletheme)
+  ggsave(paste0(out_dir, '/', title, '_reactome.png'), plot = reactome_barplot, height = 7, width = 7)
   
   # disease ontology
   do_enrich <- enrichDO(gene = entrezid, pAdjustMethod = "BH", qvalueCutoff = 0.05)
   do_barplot = enrich_barplot(do_enrich, 'Disease Ontology', 
-                              paste0(title, ' AJ vs EF10'), n=n, paletheme = paletheme)
-  ggsave(paste0('analysis/', title, '_do.png'), plot = do_barplot, height = 7, width = 7)
+                              paste0(title, subtitle), n=n, paletheme = paletheme)
+  ggsave(paste0(out_dir, '/', title, '_do.png'), plot = do_barplot, height = 7, width = 7)
   
   # gene ontology biological processes
   go_bp_enrich <- enrichGO(gene = entrezid, OrgDb = org.Hs.eg.db, 
                            ont = "BP", pAdjustMethod = "BH", qvalueCutoff = 0.05, )
   go_bp_barplot = enrich_barplot(go_bp_enrich, 'Gene Ontology : Biological Processes', 
-                                 paste0(title, ' AJ vs EF10'), n=n, paletheme = paletheme)
-  ggsave(paste0('analysis/', title, '_go_bp.png'), plot = go_bp_barplot, height = 7, width = 7)
+                                 paste0(title, subtitle), n=n, paletheme = paletheme)
+  ggsave(paste0(out_dir, '/', title, '_go_bp.png'), plot = go_bp_barplot, height = 7, width = 7)
   # gene ontology molecular functions
   go_mf_enrich <- enrichGO(gene = entrezid, OrgDb = org.Hs.eg.db, 
                            ont = "MF", pAdjustMethod = "BH", qvalueCutoff = 0.05)
   go_mf_barplot = enrich_barplot(go_mf_enrich, 'Gene Ontology : Molecular Functions', 
-                                 paste0(title, ' AJ vs EF10'), n=n, paletheme = paletheme)
-  ggsave(paste0('analysis/', title, '_go_mf.png'), plot = go_mf_barplot, height = 7, width = 7)
+                                 paste0(title, subtitle), n=n, paletheme = paletheme)
+  ggsave(paste0(out_dir, '/', title, '_go_mf.png'), plot = go_mf_barplot, height = 7, width = 7)
   # gene ontology cellular compartment
   go_cc_enrich <- enrichGO(gene = entrezid, OrgDb = org.Hs.eg.db, 
                            ont = "CC", pAdjustMethod = "BH", qvalueCutoff = 0.05)
   go_cc_barplot = enrich_barplot(go_cc_enrich, 'Gene Ontology : Cellular Compartment', 
-                                 paste0(title, ' AJ vs EF10'), n=n, paletheme = paletheme)
-  ggsave(paste0('analysis/', title, '_go_cc.png'), plot = go_cc_barplot, height = 7, width = 7)
+                                 paste0(title, subtitle), n=n, paletheme = paletheme)
+  ggsave(paste0(out_dir, '/', title, '_go_cc.png'), plot = go_cc_barplot, height = 7, width = 7)
   
   #hallmark
-  hallmark_sets <- msigdbr(species = "Homo sapiens", category = "H")
+  hallmark_sets <- msigdbr(species = "Homo sapiens", collection = "H")
   hallmark_sets_list <- split(hallmark_sets$gene_symbol, hallmark_sets$gs_name)
   term2gene_df <- data.frame(
     gs_name = rep(names(hallmark_sets_list), sapply(hallmark_sets_list, length)),
@@ -148,8 +169,8 @@ enrich_analysis = function(entrezid, title='RNA-seq', n=15, paletheme = "ggtheme
     mutate(Description = gsub("_", " ", Description))
   print(hallmark_enrich)
   hallmark_barplot = enrich_barplot(hallmark_enrich, 'Hallmark', 
-                                    paste0(title, ' AJ vs EF10'), n=n, paletheme = paletheme)
-  ggsave(paste0('analysis/', title, '_hallmark.png'), plot = hallmark_barplot, height = 7, width = 7)
+                                    paste0(title, subtitle), n=n, paletheme = paletheme)
+  ggsave(paste0(out_dir, '/', title, '_hallmark.png'), plot = hallmark_barplot, height = 7, width = 7)
 }
 
 ## ggplot scatter function

@@ -12,7 +12,8 @@ lbamfiles = strsplit(bamfiles, "_")
 id_mark <- unlist(lapply(lbamfiles, '[[', 1), use.names=F) ## H3K4me3, H3K9me3, H4K20me3, ...
 id_cond <- unlist(lapply(lbamfiles, '[[', 2), use.names=F) ## AJ or EF10
 id_method <- unlist(lapply(lbamfiles, '[[', 3), use.names=F) ## chip, AM, H
-id_rep <- unlist(lapply(lbamfiles, '[[', 4), use.names=F) ## AJ or EF10
+# id_rep <- unlist(lapply(lbamfiles, '[[', 4), use.names=F) ## AJ or EF10
+id_rep = unlist(str_extract(bamfiles, "(?<=rep)\\d"), use.names=F)
 sample_id <- paste(id_mark, id_cond, id_method, id_rep, sep = "_")
 bedfiles = unlist(lapply(bamfiles, FUN=function(bam){
   Peaks = paste0("../BED/",str_extract(bam, ".*(?=\\.bam$)"),".bed")

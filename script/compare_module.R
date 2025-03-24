@@ -134,11 +134,7 @@ bedfiles_to_histlen <- function(files1, files2, title, name1="chip", name2="H", 
     return(histlen)
 }
 
-## function input a string annotation and output the simple annotation
-simplify_anno <- function(annotation){
-  simpleanno <- str_extract(annotation, ".*(?= \\(.*\\))|.*")
-  return(simpleanno)
-}
+
 
 convert_ids_to_symbols<- function(gene_ids, from_type = "ENTREZID", to_type = "SYMBOL") {
   # Use AnnotationDbi::select to map between gene IDs and symbols/names

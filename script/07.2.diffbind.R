@@ -2,8 +2,8 @@ library(DiffBind, quietly = TRUE, warn.conflicts = FALSE, verbose = FALSE)
 library(stringr, quietly = TRUE, warn.conflicts = FALSE, verbose = FALSE)
 library(R2HTML, quietly = TRUE, warn.conflicts = FALSE, verbose = FALSE)
 library(stringr)
+library(rtracklayer)
 source('epipipe_module.R')
-source('~/projects/NGS20-001-chip3/script/compare_module.R')
 setwd("/datas/PROJETS/2020/NGS20-001-chip3/BAM")
 
 ## samplesheet =====================================
@@ -41,12 +41,6 @@ write.csv(samples, file ="diffbind/samples.csv")
 
 diffbind_analysis <- function(samples, comment=''){
   
-  samples <- samples%>%
-    dplyr::filter(Tissue==mark)%>%
-    dplyr:: filter(str_detect(Condition, 'AJ|EF10'))%>%
-    dplyr::filter(Method!='AM')
-  print(samples)
-  
   dbObj = dba(sampleSheet = samples)
   print(dbObj$config$RunParallel)
   print('count')
@@ -63,28 +57,31 @@ diffbind_analysis <- function(samples, comment=''){
                              contrast = c('Condition','AJ','EF10'))
   
   print("analysis")
-  print(mark)
+  
   db_analysis = dba.analyze(db_contrast, bBlacklist = FALSE, 
                                   bGreylist = FALSE)
   save(db_analysis, file = paste0("diffbind/analysis",comment,".Rdata"))
   
   print("report")
-  print(mark)
+  
   db_report = dba.report(db_analysis, DataType = DBA_DATA_FRAME)
   save(db_report, file = paste0("diffbind/report",comment,".Rdata"))
-  HTML(as.data.frame(db_report), file = paste0("diffbind/report",comment,".html"))
+  HTML(as.data.frame(db_report), file = paste0("diffbind/report",comment,".html"), append=FALSE)
 
   print("bed report export")
-  print(mark)
-  export.bed(GRanges(db_report), paste0("diffbind/report",comment,".bed"))
+  rtracklayer::export(GRanges(db_report), paste0("diffbind/report",comment,".bed"))
   
   print("annotation")
-  print(mark)
   anno = add_anno(db_report)
+
   print('save')
   save(anno, file = paste0("diffbind/anno",comment,".Rdata"))
+
   print('write')
   write.table(anno, paste0("diffbind/anno",comment,".dat"))
+
+  print('HTML')
+  HTML(anno, file = paste0("diffbind/report",comment,"html"))
 
   png(paste0("diffbind/PCA",comment,".png"), width = 720, height = 720)
   dba.plotPCA(db_analysis, label = DBA_ID, method=DBA_DESEQ2)
@@ -95,7 +92,6 @@ diffbind_analysis <- function(samples, comment=''){
   dev.off()
   
   print("done")
-  print(mark)
 }
 
 print("JOB DONE")
