@@ -96,13 +96,27 @@ volcano_genes <- function(genesymbol,logfold,pvalue, title,
   return(ggObj)
 }
 
-enrich_barplot = function(enrich_results, title, subtitle, n=15, paletheme = "ggthemes::Sunset-Sunrise Diverging"){
+## input: geneIds separated by '/', output: gene symbols separated by '/' 
+enrich_add_symbol = function(geneIdstr){
+  geneIds = unlist(str_split(geneIdstr, "/"))
+  symbols = entrezid2symbol(geneIds)
+  symbolslash = paste(symbols, collapse = '/')
+  return(symbolslash)
+}
+
+## ----------------------------
+## makes a barplot
+## input: enrichment analysis
+## output: ggplot object
+## ----------------------------
+enrich_barplot = function(enrich_results, title, subtitle, out_dir, n=15, paletheme = "ggthemes::Sunset-Sunrise Diverging", is_symbol=F){
+  ## prepare the df for the barplot
   df = as.data.frame(enrich_results)%>%
     mutate(Description = str_wrap(Description, width = 20))%>%
-    head(.,n)
+    head(.,n) ## select only the n most enriched
   
   ## here use pvalue or p.adjust in reorder, fill and label
-  ggobj = ggplot(df, aes(x = reorder(Description, -pvalue), y = Count, fill = pvalue, label = format(pvalue, scientific=T, digits=3))) +
+  ggobj = ggplot(df, aes(x = reorder(Description, -p.adjust), y = Count, fill = p.adjust, label = format(p.adjust, scientific=T, digits=3))) +
     geom_bar(stat = "identity") +
     coord_flip() +
     labs(title = title, x = "Pathway", y = "Count", subtitle = subtitle) +
@@ -111,6 +125,27 @@ enrich_barplot = function(enrich_results, title, subtitle, n=15, paletheme = "gg
   return(ggobj)
 }
 
+## ----------------------------
+## Adds symbol to enrichanalysis and exports in csv
+## input: enrichment analysis
+## ----------------------------
+enrich_csv = function(enrich_results, out_dir, filename, is_entrez=T){
+  enrich_results = as.data.frame(enrich_results)
+  ## add symbols if necessary (hallmarks doesn't need it)
+  if(is_entrez){
+    enrich_results = enrich_results%>%
+      mutate(geneSymbol=unlist(lapply(geneID, enrich_add_symbol)))
+  }
+  ## export the dataframe
+  filepath =  file.path(out_dir, filename) ## title-subtitle.csv, replace the spaces by _
+  write.csv(enrich_results, filepath)
+}
+
+## ----------------------------
+## Perform enrichment Over-Representation Analysis
+## Input: vector of entrezid
+## Writes graphics and csv to out_dir
+## ----------------------------
 enrich_analysis = function(entrezid, title='', subtitle='', n=15, out_dir = 'analysis', paletheme = "ggthemes::Sunset-Sunrise Diverging"){
   if (!dir.exists(out_dir)) {
     dir.create(out_dir)
@@ -122,38 +157,44 @@ enrich_analysis = function(entrezid, title='', subtitle='', n=15, out_dir = 'ana
   kegg_enrich <- enrichKEGG(gene = entrezid, organism = "hsa", 
                             pAdjustMethod = "BH", qvalueCutoff = 0.05)
   kegg_barplot = enrich_barplot(kegg_enrich, 'KEGG Pathway Enrichment', paste0(title, subtitle), n=n, paletheme = paletheme)
+  enrich_csv(kegg_enrich, out_dir, paste0(title, '_kegg.csv'))
   ggsave(paste0(out_dir, '/', title, '_kegg.png'), plot = kegg_barplot, height = 7, width = 7)
   
   # reactome
   reactome_enrich <- enrichPathway(gene = entrezid, 
                                    pAdjustMethod = "BH", qvalueCutoff = 0.05)
-  reactome_barplot = enrich_barplot(reactome_enrich, 'Enrich Pathway Enrichment', 
+  reactome_barplot = enrich_barplot(reactome_enrich, 'Reactome Pathway Enrichment', 
                                     paste0(title, subtitle), n=n, paletheme = paletheme)
+  enrich_csv(reactome_enrich, out_dir, paste0(title, '_reactome.csv'))
   ggsave(paste0(out_dir, '/', title, '_reactome.png'), plot = reactome_barplot, height = 7, width = 7)
   
   # disease ontology
   do_enrich <- enrichDO(gene = entrezid, pAdjustMethod = "BH", qvalueCutoff = 0.05)
   do_barplot = enrich_barplot(do_enrich, 'Disease Ontology', 
                               paste0(title, subtitle), n=n, paletheme = paletheme)
+  enrich_csv(do_enrich, out_dir, paste0(title, '_do.csv'))
   ggsave(paste0(out_dir, '/', title, '_do.png'), plot = do_barplot, height = 7, width = 7)
   
   # gene ontology biological processes
   go_bp_enrich <- enrichGO(gene = entrezid, OrgDb = org.Hs.eg.db, 
                            ont = "BP", pAdjustMethod = "BH", qvalueCutoff = 0.05, )
-  go_bp_barplot = enrich_barplot(go_bp_enrich, 'Gene Ontology : Biological Processes', 
+  go_bp_barplot = enrich_barplot(go_bp_enrich, 'Gene Ontology Biological Processes', 
                                  paste0(title, subtitle), n=n, paletheme = paletheme)
+  enrich_csv(go_bp_enrich, out_dir, paste0(title, '_go_bp.csv'))
   ggsave(paste0(out_dir, '/', title, '_go_bp.png'), plot = go_bp_barplot, height = 7, width = 7)
   # gene ontology molecular functions
   go_mf_enrich <- enrichGO(gene = entrezid, OrgDb = org.Hs.eg.db, 
                            ont = "MF", pAdjustMethod = "BH", qvalueCutoff = 0.05)
-  go_mf_barplot = enrich_barplot(go_mf_enrich, 'Gene Ontology : Molecular Functions', 
+  go_mf_barplot = enrich_barplot(go_mf_enrich, 'Gene Ontology Molecular Functions', 
                                  paste0(title, subtitle), n=n, paletheme = paletheme)
+  enrich_csv(go_mf_enrich, out_dir, paste0(title, '_go_mf.csv'))
   ggsave(paste0(out_dir, '/', title, '_go_mf.png'), plot = go_mf_barplot, height = 7, width = 7)
   # gene ontology cellular compartment
   go_cc_enrich <- enrichGO(gene = entrezid, OrgDb = org.Hs.eg.db, 
                            ont = "CC", pAdjustMethod = "BH", qvalueCutoff = 0.05)
-  go_cc_barplot = enrich_barplot(go_cc_enrich, 'Gene Ontology : Cellular Compartment', 
+  go_cc_barplot = enrich_barplot(go_cc_enrich, 'Gene Ontology Cellular Compartment', 
                                  paste0(title, subtitle), n=n, paletheme = paletheme)
+  enrich_csv(go_cc_enrich, out_dir, paste0(title, '_go_cc.csv'))
   ggsave(paste0(out_dir, '/', title, '_go_cc.png'), plot = go_cc_barplot, height = 7, width = 7)
   
   #hallmark
@@ -163,14 +204,15 @@ enrich_analysis = function(entrezid, title='', subtitle='', n=15, out_dir = 'ana
     gs_name = rep(names(hallmark_sets_list), sapply(hallmark_sets_list, length)),
     gene_symbol = unlist(hallmark_sets_list)
   )
-  symbol = mapIds(org.Hs.eg.db, as.character(entrezid), "SYMBOL", "ENTREZID", multiVals = 'first')
+  symbol = entrezid2symbol(entrezid)
   hallmark_enrich <- enricher(gene = symbol, TERM2GENE = term2gene_df, 
                               pAdjustMethod = "BH", qvalueCutoff = 0.05)%>%
     mutate(Description = gsub("_", " ", Description))
   print(hallmark_enrich)
   hallmark_barplot = enrich_barplot(hallmark_enrich, 'Hallmark', 
-                                    paste0(title, subtitle), n=n, paletheme = paletheme)
+                                    paste0(title, subtitle), n=n, paletheme = paletheme, is_symbol=T)
   ggsave(paste0(out_dir, '/', title, '_hallmark.png'), plot = hallmark_barplot, height = 7, width = 7)
+  enrich_csv(hallmark_enrich, out_dir, paste0(title, '_hallmark.csv'), is_entrez = F)
 }
 
 ## ggplot scatter function

@@ -29,7 +29,7 @@ Superior to 80%, but best is superior to 95%
 ATAC-seq: 150 000, or at least 100 000.
 
 ## Fragment size
-In ATAC-seq: 
+In ATAC-seq: @ATACseqDataStandards
 - nucleosome-free (<147)
 - mononucleosome (147< mn <294)
 

@@ -69,6 +69,13 @@ Criteria - Good github maintenance, polyvalence, good speed
 We use fastp to remove low quality reads, cut excess adapter (due to small reads), and cut the ChIP-seq size to 59, to have the same read length for all files.
 Before and after, we test the quality with fastQC.
 
+**Contamination verification**
+This can be done by simply adding chromosomes for the suspected contaminants to the reference genome used for the mapping.
+Or tools can be used, that will perform a simpler mapping to detect usual contaminants.
+
+[fastQ-Screen](https://www.bioinformatics.babraham.ac.uk/projects/fastq_screen/) is an [open-source](https://github.com/StevenWingett/FastQ-Screen) Perl tool that is efficient (uses Bowtie, Bowtie2, or BWA), popular and up-to-date.
+
+
 **mapping/alignement**
 Criteria - Good github maintenance, age and last release, parametrable, good speed, good doc, for DNA-seq
 
@@ -149,3 +156,5 @@ HOMER...
 
 [Ginko Bioworks](https://www.ginkgo.bio/resources/blog/ngs-data-pipeline-part-1) is more adapted for many short calculations rather than a few big calculations, so it is less interesting for this pipeline @WhyAreBioinformatics.
 
+## Bibliography
+https://github.com/RipollJ/awesome-bioinfo-tools
