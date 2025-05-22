@@ -4,12 +4,11 @@ library(R2HTML)
 library(stringr)
 setwd("/datas/PROJETS/2025/NGS25-032/MAP/markdup")
 
+nThreads <- 12
 bamQCparallel = function(bamfile){
   library(ATACseqQC)
   return(bamQC(bamfile = bamfile, index = paste0(bamfile,".bai"),outPath = NULL))
 }
-
-nThreads <- 12
 
 bamFiles <- list.files(getwd(), full.names = FALSE, pattern = "bam$")
 print(bamFiles)
