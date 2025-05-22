@@ -11,9 +11,9 @@ for hg in ~/BOWTIE/hg38/hg38* # directory where the reference genome is
 do
     ln -s $hg BOWTIE/$(basename $hg) # make a symbolic link for each bowtie ref file
 done
-ln -s ~/BOWTIE/hg38-blacklist.v2.bed BOWTIE/hg38-blacklist.v2.bed
+ln -s ~/BOWTIE/hg38-blacklist.v2.bed BOWTIE/hg38-blacklist.v2.bed # symbolic link of the blacklist
 
-for file in $raw_dir/*;
+for file in $raw_dir/*; # $raw_dir in config.sh
 do
     ln -s "$file" raw/$(basename "$file"); # link raw files
 done

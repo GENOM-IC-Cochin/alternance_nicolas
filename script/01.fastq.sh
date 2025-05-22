@@ -1,10 +1,12 @@
+### We run fastqc, then trim with fastp, then run again fastqc
 source config.sh
 cd $work_dir/raw
 output_dir="../fastq"
+mkdir fastqc $output_dir/fastp $output_dir/fastqc
 
-fastqc -t $cores *.fastq.gz -o fastqc
+fastqc -t $cores run1*.fastq.gz -o fastqc
 
-listR2=($(ls *R2*fastq.gz)) # get all R2
+listR2=($(ls *R2*run1*fastq.gz)) # get all R2 to make sure we get only the paired-end
 len=${#listR2[*]}
 
 ## PE
@@ -47,7 +49,6 @@ done;
 # done;
 
 cd $output_dir
-echo fastqc clean
 fastqc -t $cores *run1*.fastq.gz -o fastqc
 
 echo "JOB DONE fastq"

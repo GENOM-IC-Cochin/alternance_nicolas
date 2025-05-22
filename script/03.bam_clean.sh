@@ -1,7 +1,9 @@
+### remove unwanted regions, sort, explicit the pairs, and remove the blacklist
 source config.sh
 cd $work_dir/SAM 
+mkdir ../tmp
 
-listsam=($(ls *.sam))
+listsam=($(ls *run1*.sam))
 len=${#listsam[*]}
 
 for i in $(seq 0 1 $(($len-1)));

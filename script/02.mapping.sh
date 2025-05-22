@@ -1,9 +1,10 @@
+### we map, generate SAM with macs3 or paired-end and single-end
 source config.sh
 cd $work_dir/fastq
 output_dir=../MAP/SAM
 
 ## PE
-listR2=($(ls *R2*fastq.gz))
+listR2=($(ls *R2*run1*fastq.gz))
 len=${#listR2[*]}
 
 for i in $(seq 0 1 $(($len-1)));
