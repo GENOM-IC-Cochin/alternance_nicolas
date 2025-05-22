@@ -1,9 +1,9 @@
 source ./config.sh
 cd $work_dir/BAM
 
-deeptools_QC() {
+deeptools_QC() { ## first arg is the title, the rest aare bam files
     local title="$1"
-    shift 
+    shift 1
     local list="$@" ## the list, all the bam files
     echo title=$title
     echo bam files: ${list[*]}; echo
@@ -15,9 +15,9 @@ deeptools_QC() {
     plotCoverage -b ${list[*]} -o deeptools/coverage_$title.png 
 }
 
-deeptools_QC_all() {
+deeptools_QC_all() { ## first arg is the title, the rest are bam files
     local title="$1"
-    shift 
+    shift 1
     local list="$@" 
     echo title=$title
     echo bam files: ${list[*]}; echo
@@ -25,7 +25,7 @@ deeptools_QC_all() {
     echo bamPEFragmentSize
     bamPEFragmentSize -b ${list[*]} -o deeptools/bamPEhist_$title.png
     echo multiBamSummary
-    multiBamSummary bins --bamfiles ${list[*]} -o deeptools/$title.npz
+    multiBamSummary bins --bamfiles ${list[*]} -o deeptools/$title.npz # necessary for PCA and Corr
     echo PCA
     plotPCA -in deeptools/$title.npz -o deeptools/pca_$title.png
     echo plotCorrelation heatmap
