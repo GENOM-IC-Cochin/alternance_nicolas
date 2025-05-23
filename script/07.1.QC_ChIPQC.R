@@ -1,47 +1,36 @@
 library(ChIPQC)
 library(stringr)
-library(BiocParallel)
+library(parallel)
 library(R2HTML)
-setwd("/datas/PROJETS/2020/NGS20-001-chip3/BAM")
+library(tidyr)
+setwd("/datas/PROJETS/2020/NGS20-001-chip3/BAM") # where the bamfiles are
+dir.create('ChIPQC')
 
+# get the bamfiles
 bamfiles = list.files(getwd(),full.names=FALSE, pattern="^.*bam$")
-bamfiles = str_subset(bamfiles, pattern = "Input", negate = T) # remove the input
-lbamfiles = strsplit(bamfiles, "_")
-id_mark <- unlist(lapply(lbamfiles, '[[', 1), use.names=F) ## H3K4me3, H3K9me3, H4K20me3, ...
-id_cond <- unlist(lapply(lbamfiles, '[[', 2), use.names=F) ## AJ or EF10
-id_method <- unlist(lapply(lbamfiles, '[[', 3), use.names=F) ## chip, AM, H
-# id_rep <- unlist(lapply(lbamfiles, '[[', 4), use.names=F) ## rep1, rep2
-id_rep = unlist(str_extract(bamfiles, "(?<=rep)\\d"), use.names=F)
-sample_id <- paste(id_mark, id_cond, id_method, id_rep, sep = "_")
-bedfiles = unlist(lapply(bamfiles, FUN=function(bam){
-  Peaks = paste0("../BED/",str_extract(bam, ".*(?=\\.bam$)"),".bed")
-  return(Peaks)}))
-bedverif <- unlist(lapply(bedfiles, file.exists))
-print('bedfiles in list but not in directory :')
-print(bedfiles[!bedverif])
-
-samples = data.frame("SampleIDs" = sample_id,
-                      # "ControlID" = ControlIDlist,
-                      "Replicate" = id_rep,
-                      "Method" = id_method,
-                      "bamReads" = bamfiles,
-                      # "bamControl" = bamControllist,
-                      "Peaks" = bedfiles,
-                      "PeakCaller" = "narrow",
-                      "Condition" = id_cond,
-                      "Tissue" = id_mark)
-
-print(samples)
+# function that takes a bam filepath and gives the bed filepath
+get_bedpath = function(bam){
+  Peaks = paste0("../BED/",str_extract(bam, ".*(?=\\.bam$)"),".bed") # bed are in ../BED/*.bed
+  return(Peaks)
+}
+## Make the samplesheet
+samplesheet = data.frame('bamReads'=bamfiles)%>%
+  tidyr::separate(bamReads, into = c("Tissue", "Condition", "Method", "Replicate"), 
+                  sep = "_", remove = F)%>%
+  filter(str_detect(bamReads, 'Input', negate = T))%>%
+  mutate(Peaks = get_bedpath(bamfiles), # build the bedfiles
+         ControlID = str_replace(bamReads, Tissue, 'Input'))%>% # build the Input file
+  mutate(ControlID = if_else(file.exists(ControlID), ControlID, NA),  # remove the inputs that don't exists (CUT&Tag, CUT&RUN don't need inputs)
+         Peaks = if_else(file.exists(Peaks), Peaks, NA)) # remove the beds that don't exist
 
 print("making the report")
-chipObj = ChIPQC(experiment = samples)
+chipObj = ChIPQC(experiment = samplesheet)
 print(chipObj)
-save(chipObj, file = 'diffbind/chipObj.Rdata')
+save(chipObj, file = 'ChIPQC/chipObj.Rdata')
 
 print("writing the report")
-dir.create('ChIPQC')
 report = ChIPQCreport(chipObj, reportName='ChIPQCreport', reportFolder = 'ChIPQC')
-save(chipreport, file = 'diffbind/chipreport.Rdata')
+save(chipreport, file = 'ChIPQC/chipreport.Rdata')
 
 print("JOB DONE ChIPQC")
 

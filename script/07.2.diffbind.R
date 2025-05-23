@@ -1,41 +1,28 @@
-library(DiffBind)
+library(Diffbind)
 library(stringr)
+library(parallel)
 library(R2HTML)
-library(stringr)
-library(rtracklayer)
+library(tidyr)
 source('epipipe_module.R')
 setwd("/datas/PROJETS/2020/NGS20-001-chip3/BAM")
+dir.create('ChIPQC')
 
-## samplesheet =====================================
+# get the bamfiles
 bamfiles = list.files(getwd(),full.names=FALSE, pattern="^.*bam$")
-bamfiles = str_subset(bamfiles, pattern = "Input", negate = T) # remove the input
-lbamfiles = strsplit(str_extract(bamfiles, ".*(?=bam)"), "_")
-id_mark <- unlist(lapply(lbamfiles, '[[', 1), use.names=F) ## H3K4me3, H3K9me3, H4K20me3, ...
-id_cond <- unlist(lapply(lbamfiles, '[[', 2), use.names=F) ## AJ or EF10
-id_method <- unlist(lapply(lbamfiles, '[[', 3), use.names=F) ## chip, AM, H
-id_rep <- unlist(lapply(lbamfiles, '[[', 4), use.names=F) ## AJ or EF10
-id_ID <- unlist(lapply(lbamfiles, '[[', 5), use.names=F) ## K09422002
-sample_id <- paste(id_mark, id_cond, id_method, id_rep, id_ID, sep = "_")
-bedfiles = unlist(lapply(bamfiles, FUN=function(bam){
-  Peaks = paste0("../BED/",str_extract(bam, ".*(?=\\.bam$)"),".bed")
-  return(Peaks)}))
-bedverif <- unlist(lapply(bedfiles, file.exists))
-print('bedfiles that are not found by R :')
-print(bedfiles[!bedverif])
-
-samples = data.frame("SampleIDs" = sample_id,
-                     # "ControlID" = ControlIDlist,
-                     "Replicate" = id_rep,
-                     "Method" = id_method,
-                     "bamReads" = bamfiles,
-                     # "bamControl" = bamControllist,
-                     "Peaks" = bedfiles,
-                     "PeakCaller" = "narrow",
-                     "Condition" = id_cond,
-                     "Tissue" = id_mark)
-
-print(samples)
-write.csv(samples, file ="diffbind/samples.csv")
+# function that takes a bam filepath and gives the bed filepath
+get_bedpath = function(bam){
+  Peaks = paste0("../BED/",str_extract(bam, ".*(?=\\.bam$)"),".bed") # bed are in ../BED/*.bed
+  return(Peaks)
+}
+## Make the samplesheet
+samplesheet = data.frame('bamReads'=bamfiles)%>%
+  tidyr::separate(bamReads, into = c("Tissue", "Condition", "Method", "Replicate"), 
+                  sep = "_", remove = F)%>%
+  filter(str_detect(bamReads, 'Input', negate = T))%>%
+  mutate(Peaks = get_bedpath(bamfiles), # build the bedfiles
+         ControlID = str_replace(bamReads, Tissue, 'Input'))%>% # build the Input file
+  mutate(ControlID = if_else(file.exists(ControlID), ControlID, NA),  # remove the inputs that don't exists (CUT&Tag, CUT&RUN don't need inputs)
+         Peaks = if_else(file.exists(Peaks), Peaks, NA)) # remove the beds that don't exist
 
 ## function =====================================
 
