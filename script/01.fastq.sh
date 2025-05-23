@@ -5,6 +5,9 @@ output_dir="../fastq"
 mkdir fastqc $output_dir/fastp $output_dir/fastqc
 
 fastqc -t $cores run1*.fastq.gz -o fastqc
+cd fastqc
+multiqc .
+cd ..
 
 listR2=($(ls *R2*run1*fastq.gz)) # get all R2 to make sure we get only the paired-end
 len=${#listR2[*]}
@@ -50,5 +53,9 @@ done;
 
 cd $output_dir
 fastqc -t $cores *run1*.fastq.gz -o fastqc
+cd fastqc
+multiqc .
+cd ../fastp
+multiqc .
 
 echo "JOB DONE fastq"
