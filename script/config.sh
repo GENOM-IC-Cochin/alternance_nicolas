@@ -1,4 +1,4 @@
-work_dir=/path/to/working/directory
+work_dir=/path/to/working/directoryww
 raw_dir=/path/to/raw/dir
 adapter_sequence=AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
 
