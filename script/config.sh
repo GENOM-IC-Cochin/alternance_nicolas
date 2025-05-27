@@ -1,5 +1,3 @@
-work_dir=/path/to/working/directoryww
-raw_dir=/path/to/raw/dir
-adapter_sequence=AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
-
+work_dir=/path/to/working/directory
+reference_genome=/datas/REFERENCES/hg38/hg38*
 cores=12
