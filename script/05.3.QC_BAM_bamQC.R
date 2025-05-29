@@ -2,7 +2,7 @@ library(ATACseqQC)
 library(parallel)
 library(R2HTML)
 library(stringr)
-setwd("/datas/PROJETS/2020/NGS20-001-chip3/BAM")
+source('config.R')
 
 nThreads <- 12
 bamQCparallel = function(bamfile){

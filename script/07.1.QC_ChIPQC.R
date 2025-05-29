@@ -3,7 +3,7 @@ library(stringr)
 library(parallel)
 library(R2HTML)
 library(tidyr)
-setwd("/datas/PROJETS/2020/NGS20-001-chip3/BAM") # where the bamfiles are
+source('config.R')
 dir.create('ChIPQC')
 
 # get the bamfiles

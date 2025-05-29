@@ -3,7 +3,7 @@ source config.sh
 cd $work_dir/SAM 
 mkdir ../tmp
 
-listsam=($(ls *run1*.sam))
+listsam=($(ls *.sam))
 len=${#listsam[*]}
 
 for i in $(seq 0 1 $(($len-1)));

@@ -1,7 +1,7 @@
 source ./config.sh
 cd $work_dir/BAM
 
-deeptools_QC() { ## first arg is the title, the rest aare bam files
+deeptools_QC() { ## first arg is the title, the rest are bam files
     local title="$1"
     shift 1
     local list="$@" ## the list, all the bam files

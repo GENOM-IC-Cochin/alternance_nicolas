@@ -29,7 +29,7 @@ do
 	echo $(($i+1)) / $len : Starting bowtie2 mapping on $fastq
 
     bowtie2 --threads 24 --trim3 1 -N 1 --very-sensitive --no-unal --seed 4 \
-	 -x $bowtie_dir/hg38 -U $fastq \
+	 -x $work_dir/GENOME/hg38 -U $fastq \
 	 -S $output_dir/${fastq/_R1.clean.fastq.gz/.sam} 
 	
 	echo "Mapping finished for $fastq" $(date)
