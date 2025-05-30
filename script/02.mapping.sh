@@ -13,7 +13,7 @@ do
 	f1=${f2/R2/R1}
 	echo $(($i+1)) / $len : Starting bowtie2 mapping on $f1 and $f2
 	bowtie2 --threads 24 --trim3 1 -N 1 --very-sensitive --no-unal --seed 4 \
-	-x $work_dir/GENOME/hg38 -1 $f1 -2 $f2 \
+	-x $genome -1 $f1 -2 $f2 \
 	-S $output_dir/${f1/_R1.clean.fastq.gz/.sam}
 
 	echo "Mapping finished successfully for $f1 and $f2" $(date)
@@ -29,7 +29,7 @@ do
 	echo $(($i+1)) / $len : Starting bowtie2 mapping on $fastq
 
     bowtie2 --threads 24 --trim3 1 -N 1 --very-sensitive --no-unal --seed 4 \
-	 -x $work_dir/GENOME/hg38 -U $fastq \
+	 -x $genome -U $fastq \
 	 -S $output_dir/${fastq/_R1.clean.fastq.gz/.sam} 
 	
 	echo "Mapping finished for $fastq" $(date)
