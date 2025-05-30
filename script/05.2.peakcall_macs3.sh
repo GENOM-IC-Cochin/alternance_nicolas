@@ -1,10 +1,10 @@
-bash config.sh
+source config.sh
 cd $work_dir/BAM
-output_dir=../BED/macs3
-format=BAMPE
+output_dir=../BED/
+format=BAM # or BAMPE for paired-end
 
 ## with input
-for input in Input*run1*.bam
+for input in Input*.bam
 do
     echo $input
     repl=${input/Input_/}
