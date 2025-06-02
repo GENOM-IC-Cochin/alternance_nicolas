@@ -2,6 +2,7 @@
 source config.sh
 cd $work_dir/fastq
 output_dir=../MAP/SAM
+mkdir $output_dir
 
 ## PE
 listR2=($(ls *R2*fastq.gz))
