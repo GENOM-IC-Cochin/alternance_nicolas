@@ -4,3 +4,4 @@ pixi.lock
 old/
 .Rproj.user
 renv/
+.vscode
