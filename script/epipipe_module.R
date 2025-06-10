@@ -1,21 +1,22 @@
-library(clusterProfiler)
-library(DOSE)
-library(msigdbr)
-library(msigdbdf)
+library(dplyr) # for data manipulation
 
-library(trackViewer)
+library(clusterProfiler) # for pathways ORA (over representation analysis)
+library(msigdbr) # for Functional class scoring (FCS), specifically Gene Set Enrichment Analysis (GSEA)
+# library(DOSE) # for Pathway topology analysis (PTA)
+
+# library(trackViewer)
 library(org.Hs.eg.db)
 library(TxDb.Hsapiens.UCSC.hg38.knownGene)
 library(ChIPseeker)
-library(dplyr)
 
+# for plots
 library(ggplot2)
 library(paletteer)
 
 ## GENE ANALYSIS ======================
 ## KEGG, Reactome, DO, GO, Hallmark
 
-## function input a string annotation and output the simple annotation
+## function input a string annotation and output the string simple annotation
 simplify_anno <- function(annotation){
   simpleanno <- str_extract(annotation, ".*(?= \\(.*\\))|.*")
   return(simpleanno)
@@ -31,8 +32,6 @@ add_anno <- function(bedObj){
     as.data.frame()%>%
     mutate(simpleanno=simplify_anno(annotation))%>%
     mutate(symbol=entrezid2symbol(geneId))
-    # mutate(symbol=convert_entrez_to_symbol_biomart(geneId))
-    # mutate(symbol=geneid2symbol(geneId))
   return(annodf)
 }
 
@@ -78,7 +77,6 @@ volcano_genes <- function(genesymbol,logfold,pvalue, title,
     xlab('log2FoldChange')+
     labs(color=str_wrap('Differentially expressed', width = 10))+
     ggtitle(title)+
-    # ggCyberPunk::theme_cyberpunk(legend.position = "right") +
     # theme_classic() +
     # theme_dark() +
     theme_light()
@@ -232,7 +230,7 @@ scattergg_compare = function(pvalue1, pvalue2, log2FC1, log2FC2, label1, label2,
     
     paletteer::scale_color_paletteer_c("ggthemes::Sunset-Sunrise Diverging", 
                                        direction = -1) +
-    ggCyberPunk::theme_cyberpunk(legend.position = "right") +
+    # ggCyberPunk::theme_cyberpunk(legend.position = "right") +
     theme(axis.title.y = element_text(angle = 90, vjust = 0.5, hjust = 0.5))
   return(scattergg)
 }

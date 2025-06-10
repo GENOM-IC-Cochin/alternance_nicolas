@@ -13,7 +13,6 @@ names(ranges) = basenames
 
 ## read the number of peaks
 nb_peak = unlist(lapply(ranges, length))
-
 ## gghist and export
 df = data.frame(values= nb_peak)
 peak_bar = ggplot(df, aes(x = rownames(df), y = values)) +
@@ -22,3 +21,4 @@ peak_bar = ggplot(df, aes(x = rownames(df), y = values)) +
   labs(x = "Sample", y = "Number of Peaks", title = "Number of Peaks Per Sample") +
   theme_minimal()
 ggsave('nb_peak.png', peak_bar, width = 7, height = 7)
+

@@ -2,7 +2,7 @@ library(ATACseqQC)
 library(parallel)
 library(R2HTML)
 library(stringr)
-source('config.R')
+setwd("/datas/PROJETS/2025/NGS25-032/MAP/markdup")
 
 nThreads <- 12
 bamQCparallel = function(bamfile){

@@ -1,6 +1,5 @@
 library(ChIPseeker)
 library(stringr)
-library(ReactomePA)
 library(clusterProfiler)
 library(TxDb.Hsapiens.UCSC.hg38.knownGene)
 source(epipipe_module.R)
