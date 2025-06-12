@@ -3,8 +3,8 @@ library(stringr)
 library(parallel)
 library(R2HTML)
 library(tidyr)
-source('epipipe_module.R')
-setwd("/datas/PROJETS/2020/NGS20-001-chip3/BAM")
+source('epipipe_module.R') ## for addanno function
+setwd("workdir/BAM")
 dir.create('ChIPQC')
 
 # get the bamfiles
@@ -41,7 +41,7 @@ diffbind_analysis <- function(samples, comment=''){
   
   print('contrast')
   db_contrast = dba.contrast(db_norm, 
-                             contrast = c('Condition','AJ','EF10'))
+                             contrast = c('Condition','WT','KO'))
   
   print("analysis")
   
@@ -71,11 +71,11 @@ diffbind_analysis <- function(samples, comment=''){
   HTML(anno, file = paste0("diffbind/report",comment,"html"))
 
   png(paste0("diffbind/PCA",comment,".png"), width = 720, height = 720)
-  dba.plotPCA(db_analysis, label = DBA_ID, method=DBA_DESEQ2)
+  dba.plotPCA(db_analysis, label = DBA_ID)
   dev.off()
   
   png(paste0("diffbind/heatmap",comment,".png"), width = 720, height = 720)
-  dba.plotHeatmap(db_analysis, method=DBA_DESEQ2)
+  dba.plotHeatmap(db_analysis)
   dev.off()
   
   print("done")

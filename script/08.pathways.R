@@ -4,7 +4,7 @@ library(clusterProfiler)
 library(TxDb.Hsapiens.UCSC.hg38.knownGene)
 source(epipipe_module.R)
 
-setwd(dir = "/datas/PROJETS/2020/NGS20-001-chip3/BAM/diffbind/anno")
+setwd(dir = "workdir/BAM/diffbind/anno")
 
 peak_anno_table = read.table('anno.dat')
 
