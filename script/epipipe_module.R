@@ -17,12 +17,13 @@ library(paletteer)
 ## KEGG, Reactome, DO, GO, Hallmark
 
 ## function input a string annotation and output the string simple annotation
+## 
 simplify_anno <- function(annotation){
   simpleanno <- str_extract(annotation, ".*(?= \\(.*\\))|.*")
   return(simpleanno)
 }
 
-## function to add the annotation to a Grange (in: grange, out: df)
+## function to add the annotation to a Grange (in: grange, out: df) (anno to diffbind report)
 add_anno <- function(bedObj){
   if(class(bedObj)=="data.frame"){
     bedObj <- GRanges(bedObj)
