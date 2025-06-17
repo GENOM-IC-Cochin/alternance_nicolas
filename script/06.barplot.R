@@ -1,3 +1,5 @@
+## script to generate the barplot with the FRiP, peaks, reads, and the boxplot with the length of peaks
+
 library(parallel)
 library(stringr)
 library(ggplot2)
@@ -13,6 +15,10 @@ names(ranges) = basenames
 
 ## read the number of peaks
 nb_peak = unlist(lapply(ranges, length))
+## read the number of reads
+get_nb_read = function(bampath){
+  
+}
 ## gghist and export
 df = data.frame(values= nb_peak)
 peak_bar = ggplot(df, aes(x = rownames(df), y = values)) +

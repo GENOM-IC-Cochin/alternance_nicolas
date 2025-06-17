@@ -2,5 +2,5 @@
 source config.sh
 cd $work_dir/MAP/SAM
 echo compressing SAM files $(date)
-xz -T$cores -v -9 *.sam
+xz -T12 -v -9 *.sam
 echo JOB DONE compression

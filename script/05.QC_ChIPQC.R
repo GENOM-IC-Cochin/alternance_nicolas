@@ -23,6 +23,7 @@ samplesheet = data.frame('bamReads'=bamfiles)%>%
   mutate(ControlID = if_else(file.exists(ControlID), ControlID, NA),  # remove the inputs that don't exists (CUT&Tag, CUT&RUN don't need inputs)
          Peaks = if_else(file.exists(Peaks), Peaks, NA)) # remove the beds that don't exist
 
+## ChIPQC
 print("making the report")
 chipObj = ChIPQC(experiment = samplesheet)
 print(chipObj)

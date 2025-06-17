@@ -108,7 +108,7 @@ enrich_add_symbol = function(geneIdstr){
 ## input: enrichment analysis
 ## output: ggplot object
 ## ----------------------------
-enrich_barplot = function(enrich_results, title, subtitle, out_dir, n=15, paletheme = "ggthemes::Sunset-Sunrise Diverging", is_symbol=F){
+enrich_barplot = function(enrich_results, title, subtitle, n=15, paletheme = "ggthemes::Sunset-Sunrise Diverging", is_symbol=F){
   ## prepare the df for the barplot
   df = as.data.frame(enrich_results)%>%
     mutate(Description = str_wrap(Description, width = 20))%>%
@@ -213,6 +213,80 @@ enrich_analysis = function(entrezid, title='', subtitle='', n=15, out_dir = 'ana
   ggsave(paste0(out_dir, '/', title, '_hallmark.png'), plot = hallmark_barplot, height = 7, width = 7)
   enrich_csv(hallmark_enrich, out_dir, paste0(title, '_hallmark.csv'), is_entrez = F)
 }
+
+
+## rerun enrich_analysis to regenerate the graphs without recalculating the pathways
+re_enrich_analysis = function(title='', subtitle='', n=15, out_dir = 'analysis', paletheme = "ggthemes::Sunset-Sunrise Diverging"){
+  if (!dir.exists(out_dir)) {
+    dir.create(out_dir)
+  } else {
+    print(paste0(out_dir,' exists'))
+  }
+  
+  # kegg
+  kegg_enrich <- read.csv(paste0(out_dir, "/", title, '_kegg.csv'))
+  kegg_barplot = enrich_barplot(kegg_enrich, 'KEGG Pathway Enrichment', paste0(title, subtitle), n=n, paletheme = paletheme)
+  ggsave(paste0(out_dir, '/', title, '_kegg.png'), plot = kegg_barplot, height = 7, width = 7)
+  
+  # reactome
+  reactome_enrich <- read.csv(paste0(out_dir, "/", title, '_reactome.csv'))
+  reactome_barplot = enrich_barplot(reactome_enrich, 'Reactome Pathway Enrichment',
+                                    paste0(title, subtitle), n=n, paletheme = paletheme)
+  ggsave(paste0(out_dir, '/', title, '_reactome.png'), plot = reactome_barplot, height = 7, width = 7)
+  
+  # disease ontology
+  do_enrich <- read.csv(paste0(out_dir, "/", title, '_do.csv'))
+  do_barplot = enrich_barplot(do_enrich, 'Disease Ontology',
+                              paste0(title, subtitle), n=n, paletheme = paletheme)
+  ggsave(paste0(out_dir, '/', title, '_do.png'), plot = do_barplot, height = 7, width = 7)
+  
+  # gene ontology biological processes
+  go_bp_enrich <- read.csv(paste0(out_dir, "/", title, '_go_bp.csv'))
+  go_bp_barplot = enrich_barplot(go_bp_enrich, 'Gene Ontology Biological Processes',
+                                 paste0(title, subtitle), n=n, paletheme = paletheme)
+  ggsave(paste0(out_dir, '/', title, '_go_bp.png'), plot = go_bp_barplot, height = 7, width = 7)
+  # gene ontology molecular functions
+  go_mf_enrich <- read.csv(paste0(out_dir, "/", title, '_go_mf.csv'))
+  go_mf_barplot = enrich_barplot(go_mf_enrich, 'Gene Ontology Molecular Functions',
+                                 paste0(title, subtitle), n=n, paletheme = paletheme)
+  ggsave(paste0(out_dir, '/', title, '_go_mf.png'), plot = go_mf_barplot, height = 7, width = 7)
+  # gene ontology cellular compartment
+  go_cc_enrich <- read.csv(paste0(out_dir, "/", title, '_go_cc.csv'))
+  go_cc_barplot = enrich_barplot(go_cc_enrich, 'Gene Ontology Cellular Compartment',
+                                 paste0(title, subtitle), n=n, paletheme = paletheme)
+  ggsave(paste0(out_dir, '/', title, '_go_cc.png'), plot = go_cc_barplot, height = 7, width = 7)
+  
+  #hallmark
+  hallmark_enrich <- read.csv(paste0(out_dir, "/", title, '_hallmark.csv'))
+  print(hallmark_enrich)
+  hallmark_barplot = enrich_barplot(hallmark_enrich, 'Hallmark', 
+                                    paste0(title, subtitle), n=n, paletheme = paletheme, is_symbol=T)
+  ggsave(paste0(out_dir, '/', title, '_hallmark.png'), plot = hallmark_barplot, height = 7, width = 7)
+}
+
+## input a csv for a pathway type (like biological processes), exported by enrich_analysis, and used by re_enrich_analysis
+## output a csv file with each significant pathway with all the genes associated
+extract_pathways = function(csvfile, outfile){
+  ## import enrichment from csv
+  enrichment = read.csv(csvfile)
+  if(!('geneSymbol' %in% colnames(enrichment))){ # if there is only the geneID and not geneSymbol its hallmark rename it
+    enrichment = enrichment%>%
+      mutate(geneSymbol = geneID)
+  }
+  
+  ## put the pathways in column and genes as rows with NA to fill
+  genesPerPathways = enrichment%>%
+    dplyr::select(geneSymbol, Description)%>%
+    separate_rows(geneSymbol, sep = "/")%>%
+    group_by(Description) %>% # create a row
+    mutate(row = row_number())%>% # to give unique identifiers
+    pivot_wider(names_from = Description, values_from = geneSymbol)%>% # to pivot
+    dplyr::select(-row) # delete the row
+
+  ## export the genes per pathways
+  write.csv(genesPerPathways, outfile)
+}
+
 
 ## ggplot scatter function
 scattergg_compare = function(pvalue1, pvalue2, log2FC1, log2FC2, label1, label2, 

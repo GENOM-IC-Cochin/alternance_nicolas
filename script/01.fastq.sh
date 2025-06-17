@@ -4,7 +4,7 @@ cd $work_dir/raw
 output_dir="../fastq"
 mkdir fastqc $output_dir/fastp $output_dir/fastqc
 
-fastqc -t $cores *.fastq.gz -o fastqc
+fastqc -t 12 *.fastq.gz -o fastqc
 cd fastqc
 multiqc .
 cd ..
@@ -25,7 +25,7 @@ do
 	fastp -i $f1 -I $f2 -o $output_dir/$clean_f1 -O $output_dir/$clean_f2 \
 	--html $output_dir/fastp/${clean_f1/_R1.clean.fastq.gz/.html} \
 	-j $output_dir/fastp/${clean_f1/_R1.clean.fastq.gz/.json} \
-	--thread $cores 
+	--thread 12 
 	
 	echo "Finished fastp for $f1 and $f2"
 done;
@@ -50,7 +50,7 @@ do
 done;
 
 cd $output_dir
-fastqc -t $cores *.fastq.gz -o fastqc
+fastqc -t 12 *.fastq.gz -o fastqc
 cd fastqc
 multiqc .
 cd ../fastp

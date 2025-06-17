@@ -1,4 +1,5 @@
 source config.sh
+reference_genome=/datas/REFERENCES/hg38/hg38*
 cd $work_dir
 
 mkdir raw fastq MAP BAM BED GENOME

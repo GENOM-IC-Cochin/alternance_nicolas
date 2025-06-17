@@ -1,6 +1,7 @@
 ### remove unwanted regions, sort, explicit the pairs, and remove the blacklist
 source config.sh
-cd $work_dir/SAM 
+blacklist=$work_dir/GENOME/hg38-blacklist.v2.bed
+cd $work_dir/MAP/SAM 
 mkdir ../tmp
 
 listsam=($(ls *.sam))
@@ -17,10 +18,7 @@ do
     bamrmdup=../rmdup/${sam/.sam/.rmdup.bam}
     cleanbam=../../BAM/${sam/.sam/.bam}
     stats=../markdup/stats/${sam/.sam/_dup.stats}
-    # if [[ -f $bamrmdup ]]; then ## if the processing on this file is done, 
-    #     echo $(($i+1)) / $len : $sam already processed
-    #     continue 
-    # fi
+    
     echo $(($i+1)) / $len : $sam
     echo remove the alt, fixed and random 
     cat $sam | grep -Ev "chr.{1,3}_" > $tmpsam

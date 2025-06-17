@@ -1,5 +1,6 @@
-### we map, generate SAM with macs3 or paired-end and single-end
+### we map, generate SAM with macs3 for paired-end and single-end
 source config.sh
+genome=$work_dir/GENOME/hg38
 cd $work_dir/fastq
 output_dir=../MAP/SAM
 mkdir $output_dir

@@ -19,7 +19,7 @@ do
             -n ${bam/.bam/} -g hs --qvalue 0.01 --broad --broad-cutoff 0.1 -c $input --nomodel
         elif [[ $(echo $bam | grep -icE "H3K4me3|CTCF|ORC") -eq 1 ]]; then
             echo narrow
-            macs3 callpeak -t $bam -c $input -f BAM --outdir $output_dir \
+            macs3 callpeak -t $bam -c $input -f $format --outdir $output_dir \
             -n ${bam/.bam/} -g hs --qvalue 0.05
         fi
         echo "done" : $(date)
@@ -38,7 +38,7 @@ do
         -n ${bam/.bam/} -g hs --qvalue 0.01 --nolambda --broad --broad-cutoff 0.1 --nomodel
     elif [[ $(echo $bam | grep -icE "H3K4me3|CTCF|ORC") -eq 1 ]]; then 
         echo narrow
-        macs3 callpeak -t $bam -f BAMPE --outdir $output_dir \
+        macs3 callpeak -t $bam -f $format --outdir $output_dir \
         -n ${bam/.bam/} -g hs --qvalue 0.05 --nolambda
     fi
     echo "done" : $(date)
