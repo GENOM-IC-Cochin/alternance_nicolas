@@ -39,7 +39,7 @@ We could use the genome from the [Human Pangenome Reference Consortium](https://
 
 For the peak-calling, there are two factors to take into account: 
 First the width of the peaks (narrow or broad). 
-For narrow peaks, don't use the broad flag. For broad peaks, use --model and either add an input or --nolambda if there isn't one @fengUsingMACSIdentify2011. --broad will output a broadPeak and gappedPeak instead of narrowPeak and the broadPeak gives a better result for broad marks (the gappedPeak gives the nested peak structure, which cannot be exploited by diffbind) @DiffbindMacs2Output. Some histones have very long peaks, like H3K27me3 or H4K20me3, and might require a different --broad-cutoff flag. 
+For narrow peaks, don't use the broad flag. For broad peaks, use --nomodel and either add an input or --nolambda if there isn't one @fengUsingMACSIdentify2011. --broad will output a broadPeak and gappedPeak instead of narrowPeak and the broadPeak gives a better result for broad marks (the gappedPeak gives the nested peak structure, which cannot be exploited by diffbind) @DiffbindMacs2Output. Some histones have very long peaks, like H3K27me3 or H4K20me3, and might require a different --broad-cutoff flag. 
 
 Second the height, strength of the peaks, adjusted with the q-value. A q-value too high will add many false positive, parasitic peaks, and a q-value too low will miss some true positives, adding false negatives.
 
