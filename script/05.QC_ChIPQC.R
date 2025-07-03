@@ -1,13 +1,14 @@
 library(ChIPQC)
 library(parallel)
+library(ChIPseeker, include.only = "covplot")
 
-library(R2HTML)
+library(ggplot2)
+library(ggrepel, include.only = "geom_label_repel")
+
 library(tidyr)
 library(dplyr)
 library(stringr)
 
-library(ggplot2)
-library(ggrepel)
 
 # setwd("workdir/BAM")
 setwd("/datas/PROJETS/2025/NGS25-063/BAM/")
@@ -17,19 +18,22 @@ dir.create('ChIPQC')
 bamfiles = list.files(getwd(),full.names=FALSE, pattern="^.*bam$")
 # function that takes a bam filepath and gives the bed filepath
 get_bedpath = function(bam){
-  Peaks = paste0("../BED/",str_extract(bam, ".*(?=\\.bam$)"),"_peaks.broadPeak") # bed are in ../BED/*.bed
+  narrowregex = 'H3K4me3'
+  Peaks = paste0("../BED/",str_extract(bam, ".*(?=\\.bam$)"),
+                 if_else(str_detect(bam, narrowregex),"_peaks.narrowPeak","_peaks.broadPeak"))
   return(Peaks)
 }
-## Make the samplesheet
+## Make the samplesheet (factor is the histone)
 samplesheet = data.frame('bamReads'=bamfiles)%>%
-  tidyr::separate(bamReads, into = c("Tissue", "Condition", "Method", "Replicate"), 
+  tidyr::separate(bamReads, into = c("Factor", "Condition", "Replicate"), 
                   sep = "_", remove = F)%>%
   filter(str_detect(bamReads, 'Input', negate = T))%>%
-  mutate(Peaks = get_bedpath(bamfiles), # build the bedfiles
-         ControlID = str_replace(bamReads, Tissue, 'Input'))%>% # build the Input file
+  mutate(SampleID = str_extract(bamReads, ".*(?=\\.bam$)"))%>% # Unique ID
+  mutate(Replicate = str_extract(Replicate, '(?<=Rep)\\d+'))%>% # Replicate number
+  mutate(Peaks = get_bedpath(bamReads), # build the bedfiles
+         ControlID = str_replace(bamReads, Factor, 'Input'))%>% # build the Input file
   mutate(ControlID = if_else(file.exists(ControlID), ControlID, NA),  # remove the inputs that don't exists (CUT&Tag, CUT&RUN don't need inputs)
-         Peaks = if_else(file.exists(Peaks), Peaks, NA))%>% # remove the beds that don't exist
-  mutate(SampleID = Tissue, Condition = Tissue, Method = Tissue, Replicate = 1)
+         Peaks = if_else(file.exists(Peaks), Peaks, NA)) # remove the beds that don't exist
 
 print(samplesheet)
 ## run ChIPQC -> get reads, peaks, Frip, SSD, RelCC
@@ -42,13 +46,25 @@ print("writing the report")
 chipreport = ChIPQCreport(chipObj, reportName='ChIPQCreport', reportFolder = 'ChIPQC')
 save(chipreport, file = 'ChIPQC/chipreport.Rdata')
 
+## Make the covplot
+print("covplot")
+
+save_covplot =function(bedpath, dir='ChIPQC'){
+  id = str_extract(basename(bedpath), ".*(?=_peaks\\.narrowPeak)")
+  ggcov = covplot(bedpath, title=id)
+  ggsave(file.path(dir,paste0('covplot_', id, '.png')), ggcov, width = 7, height = 7)
+}
+mapply(save_covplot, samplesheet$Peaks)
+
 setwd('ChIPQC')
 ## get the df from ChIPQC, add the RiP (not a fraction)
 df_chipqc = cbind(QCmetadata(chipObj), QCmetrics(chipObj))%>%
+  as.data.frame()%>%
   mutate(Peaks = as.double(Peaks))%>%
-  rename(Frip = 'RiP%')%>%
+  dplyr::rename("Frip" = "RiP%")%>%
   mutate(RiP = Frip*Reads/100)
 write.csv(df_chipqc, 'df_chipqc.csv')
+
 
 ## Plot the peaks, reads, frip, and ReadsinPeaks
 ggbarplot_peaks = ggplot(df_chipqc)+
@@ -68,10 +84,11 @@ ggbarplot_frip = ggplot(df_chipqc)+
 ggsave('barplot_frip.png')
 
 ## Plot the number of reads with the proportion that are in peaks
+print("number of reads with the proportion that are in peaks")
 df_chipbar = df_chipqc%>%
   select(ID, Reads, RiP, Frip)%>%
   mutate(ReadsoutofPeaks = Reads-RiP)%>%
-  rename(ReadsinPeak = RiP)%>%
+  dplyr::rename(ReadsinPeak = RiP)%>%
   pivot_longer(cols = c(ReadsoutofPeaks, ReadsinPeak), 
                names_to = 'Metric', values_to = 'Value')
 df_frip = df_chipbar%>%

@@ -16,11 +16,15 @@ get_bedpath = function(bam){
 }
 ## Make the samplesheet
 samplesheet = data.frame('bamReads'=bamfiles)%>%
-  tidyr::separate(bamReads, into = c("Tissue", "Condition", "Method", "Replicate"), 
+  tidyr::separate(bamReads, into = c("Factor", "Tissue", "Replicate"), 
                   sep = "_", remove = F)%>%
   filter(str_detect(bamReads, 'Input', negate = T))%>%
-  mutate(Peaks = get_bedpath(bamfiles), # build the bedfiles
-         ControlID = str_replace(bamReads, Tissue, 'Input'))%>% # build the Input file
+  mutate(Condition = ifelse(Tissue=='cond_to_test', 'MUT','WT'))%>%
+  mutate(SampleID = str_extract(bamReads, ".*(?=\\.bam$)"))%>%
+  mutate(Replicate = str_extract(Replicate, '(?<=Rep)\\d+'))%>%
+  mutate(PeakCaller = 'narrowPeak')%>%
+  mutate(Peaks = get_bedpath(bamReads), # build the bedfiles
+         ControlID = str_replace(bamReads, Factor, 'Input'))%>% # build the Input file
   mutate(ControlID = if_else(file.exists(ControlID), ControlID, NA),  # remove the inputs that don't exists (CUT&Tag, CUT&RUN don't need inputs)
          Peaks = if_else(file.exists(Peaks), Peaks, NA)) # remove the beds that don't exist
 
@@ -68,7 +72,7 @@ diffbind_analysis <- function(samples, comment=''){
   write.table(anno, paste0("diffbind/anno",comment,".dat"))
 
   print('HTML')
-  HTML(anno, file = paste0("diffbind/report",comment,"html"))
+  HTML(anno, file = paste0("diffbind/report",comment,".html"))
 
   png(paste0("diffbind/PCA",comment,".png"), width = 720, height = 720)
   dba.plotPCA(db_analysis, label = DBA_ID)
