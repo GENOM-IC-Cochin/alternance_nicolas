@@ -39,7 +39,7 @@ add_anno <- function(bedObj){
 
 entrezid2symbol <- function(entrezid){ ## clusterProfiler and org.Hs.eg.db
   dico = bitr(entrezid, fromType = "ENTREZID", toType = "SYMBOL", OrgDb = org.Hs.eg.db, drop = F) # get unique symbol
-  df = data.frame(ENTREZID=entrezid)
+  df = data.frame(ENTREZID=as.character(entrezid))
   res = left_join(df, dico, by="ENTREZID") # put them in front of all the entrezid
   return(res$SYMBOL)
 }
