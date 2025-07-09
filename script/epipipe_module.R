@@ -1,4 +1,5 @@
 library(dplyr) # for data manipulation
+library(stringr)
 
 library(clusterProfiler) # for pathways ORA (over representation analysis)
 library(msigdbr) # for Functional class scoring (FCS), specifically Gene Set Enrichment Analysis (GSEA)
