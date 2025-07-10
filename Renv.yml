@@ -1,0 +1,21 @@
+name: Renv
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-tidyverse
+  - r-r2html
+  - r-cowplot
+  - r-ggthemes
+  - r-paletteer
+  - r-msigdbr
+  - r-mixomics
+  - bioconductor-chipqc
+  - bioconductor-diffbind
+  - bioconductor-chipseeker
+  - bioconductor-atacseqqc
+  - bioconductor-biocparallel
+  - bioconductor-clusterprofiler
+  - bioconductor-org.hs.eg.db
+  - bioconductor-txdb.hsapiens.ucsc.hg38.knowngene
+  - bioconductor-reactomepa
