@@ -11,7 +11,9 @@ dir.create('ChIPQC')
 bamfiles = list.files(getwd(),full.names=FALSE, pattern="^.*bam$")
 # function that takes a bam filepath and gives the bed filepath
 get_bedpath = function(bam){
-  Peaks = paste0("../BED/",str_extract(bam, ".*(?=\\.bam$)"),".bed") # bed are in ../BED/*.bed
+  narrowsignature = 'H3K4me3'
+  Peaks = paste0("../BED/",str_extract(bam, ".*(?=\\.bam$)"),
+                 if_else(str_detect(bam, narrowsignature),"_peaks.narrowPeak","_peaks.broadPeak"))
   return(Peaks)
 }
 ## Make the samplesheet
