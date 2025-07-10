@@ -11,6 +11,7 @@ for i in $(seq 0 1 $(($len-1)));
 do
 	sam=${listsam[$i]}
     tmpsam=../tmp/${sam/.sam/.0noalt.sam}
+    tmpbam0=../tmp/${sam/.sam/.0mapq.bam}
     tmpbam1=../tmp/${sam/.sam/.1nsort.bam}
     tmpbam2=../tmp/${sam/.sam/.2fix.bam}
     tmpbam3=../tmp/${sam/.sam/.3csort.bam}
@@ -23,8 +24,10 @@ do
     echo remove the alt, fixed and random 
     cat $sam | grep -Ev "chr.{1,3}_" > $tmpsam
 
+    echo filter mapQ
+	samtools view -q 30 -@ 24 -n $tmpsam -o $tmpbam0
     echo nsort
-	samtools sort -@ 24 -n $tmpsam -o $tmpbam1 ## sort by name
+	samtools sort -@ 24 -n $tmpbam0 -o $tmpbam1 ## sort by name
     echo fixmate
     samtools fixmate -@ 24 -m $tmpbam1 $tmpbam2 ## needs to be name sorted
     echo csort
@@ -44,7 +47,7 @@ do
     samtools index -@ 24 $cleanbam
 
     echo deleting tmp files
-    rm $tmpsam $tmpbam1 $tmpbam2 $tmpbam3
+    rm $tmpsam $tmpbam0 $tmpbam1 $tmpbam2 $tmpbam3
 done;
 
 echo JOB DONE sort bam $(date)
