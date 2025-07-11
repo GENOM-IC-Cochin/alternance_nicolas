@@ -12,6 +12,7 @@ library(ChIPseeker)
 
 # for plots
 library(ggplot2)
+library(ggrepel)
 library(paletteer)
 
 ## GENE ANALYSIS ======================
@@ -109,10 +110,10 @@ enrich_add_symbol = function(geneIdstr){
 ## input: enrichment analysis
 ## output: ggplot object
 ## ----------------------------
-enrich_barplot = function(enrich_results, title, subtitle, n=15, paletheme = "ggthemes::Sunset-Sunrise Diverging", is_symbol=F){
+enrich_barplot = function(enrich_results, title, subtitle="", n=15, paletheme = "ggthemes::Sunset-Sunrise Diverging", is_symbol=F){
   ## prepare the df for the barplot
   df = as.data.frame(enrich_results)%>%
-    mutate(Description = str_wrap(Description, width = 20))%>%
+    mutate(Description = stringr::str_wrap(Description, width = 20))%>%
     head(.,n) ## select only the n most enriched
   
   ## here use pvalue or p.adjust in reorder, fill and label
@@ -120,7 +121,7 @@ enrich_barplot = function(enrich_results, title, subtitle, n=15, paletheme = "gg
     geom_bar(stat = "identity") +
     coord_flip() +
     labs(title = title, x = "Pathway", y = "Count", subtitle = subtitle) +
-    geom_text(color="black") +
+    geom_label_repel(direction="x")+
     paletteer::scale_fill_paletteer_c(paletheme, direction=-1)
   return(ggobj)
 }
@@ -137,7 +138,7 @@ enrich_csv = function(enrich_results, out_dir, filename, is_entrez=T){
       mutate(geneSymbol=unlist(lapply(geneID, enrich_add_symbol)))
   }
   ## export the dataframe
-  filepath =  file.path(out_dir, filename) ## title-subtitle.csv, replace the spaces by _
+  filepath =  file.path(out_dir, str_replace_all(filename, " ", "_")) ## title-subtitle.csv, replace the spaces by _
   write.csv(enrich_results, filepath)
 }
 
@@ -154,22 +155,22 @@ enrich_analysis = function(entrezid, title='', subtitle='', n=15, out_dir = 'ana
   }
   
   # kegg
-  kegg_enrich <- enrichKEGG(gene = entrezid, organism = "hsa", 
-                            pAdjustMethod = "BH", qvalueCutoff = 0.05)
+  kegg_enrich <- enrichKEGG(gene = entrezid, organism = "hsa",  
+                            pAdjustMethod = "BH", pvalueCutoff = 0.05)
   kegg_barplot = enrich_barplot(kegg_enrich, 'KEGG Pathway Enrichment', paste0(title, subtitle), n=n, paletheme = paletheme)
   enrich_csv(kegg_enrich, out_dir, paste0(title, '_kegg.csv'))
   ggsave(paste0(out_dir, '/', title, '_kegg.png'), plot = kegg_barplot, height = 7, width = 7)
   
   # reactome
   reactome_enrich <- enrichPathway(gene = entrezid, 
-                                   pAdjustMethod = "BH", qvalueCutoff = 0.05)
+                                   pAdjustMethod = "BH", pvalueCutoff = 0.05)
   reactome_barplot = enrich_barplot(reactome_enrich, 'Reactome Pathway Enrichment', 
                                     paste0(title, subtitle), n=n, paletheme = paletheme)
   enrich_csv(reactome_enrich, out_dir, paste0(title, '_reactome.csv'))
   ggsave(paste0(out_dir, '/', title, '_reactome.png'), plot = reactome_barplot, height = 7, width = 7)
   
   # disease ontology
-  do_enrich <- enrichDO(gene = entrezid, pAdjustMethod = "BH", qvalueCutoff = 0.05)
+  do_enrich <- enrichDO(gene = entrezid, pAdjustMethod = "BH", pvalueCutoff = 0.05)
   do_barplot = enrich_barplot(do_enrich, 'Disease Ontology', 
                               paste0(title, subtitle), n=n, paletheme = paletheme)
   enrich_csv(do_enrich, out_dir, paste0(title, '_do.csv'))
@@ -177,21 +178,21 @@ enrich_analysis = function(entrezid, title='', subtitle='', n=15, out_dir = 'ana
   
   # gene ontology biological processes
   go_bp_enrich <- enrichGO(gene = entrezid, OrgDb = org.Hs.eg.db, 
-                           ont = "BP", pAdjustMethod = "BH", qvalueCutoff = 0.05, )
+                           ont = "BP", pAdjustMethod = "BH", pvalueCutoff = 0.05, )
   go_bp_barplot = enrich_barplot(go_bp_enrich, 'Gene Ontology Biological Processes', 
                                  paste0(title, subtitle), n=n, paletheme = paletheme)
   enrich_csv(go_bp_enrich, out_dir, paste0(title, '_go_bp.csv'))
   ggsave(paste0(out_dir, '/', title, '_go_bp.png'), plot = go_bp_barplot, height = 7, width = 7)
   # gene ontology molecular functions
   go_mf_enrich <- enrichGO(gene = entrezid, OrgDb = org.Hs.eg.db, 
-                           ont = "MF", pAdjustMethod = "BH", qvalueCutoff = 0.05)
+                           ont = "MF", pAdjustMethod = "BH", pvalueCutoff = 0.05)
   go_mf_barplot = enrich_barplot(go_mf_enrich, 'Gene Ontology Molecular Functions', 
                                  paste0(title, subtitle), n=n, paletheme = paletheme)
   enrich_csv(go_mf_enrich, out_dir, paste0(title, '_go_mf.csv'))
   ggsave(paste0(out_dir, '/', title, '_go_mf.png'), plot = go_mf_barplot, height = 7, width = 7)
   # gene ontology cellular compartment
   go_cc_enrich <- enrichGO(gene = entrezid, OrgDb = org.Hs.eg.db, 
-                           ont = "CC", pAdjustMethod = "BH", qvalueCutoff = 0.05)
+                           ont = "CC", pAdjustMethod = "BH", pvalueCutoff = 0.05)
   go_cc_barplot = enrich_barplot(go_cc_enrich, 'Gene Ontology Cellular Compartment', 
                                  paste0(title, subtitle), n=n, paletheme = paletheme)
   enrich_csv(go_cc_enrich, out_dir, paste0(title, '_go_cc.csv'))
@@ -206,7 +207,7 @@ enrich_analysis = function(entrezid, title='', subtitle='', n=15, out_dir = 'ana
   )
   symbol = entrezid2symbol(entrezid)
   hallmark_enrich <- enricher(gene = symbol, TERM2GENE = term2gene_df, 
-                              pAdjustMethod = "BH", qvalueCutoff = 0.05)%>%
+                              pAdjustMethod = "BH", pvalueCutoff = 0.05)%>%
     mutate(Description = gsub("_", " ", Description))
   print(hallmark_enrich)
   hallmark_barplot = enrich_barplot(hallmark_enrich, 'Hallmark', 
