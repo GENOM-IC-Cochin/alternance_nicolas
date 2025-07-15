@@ -22,3 +22,6 @@ dependencies:
   - bioconductor-reactomepa
   - r-languageserver
   - r-httpgd
+  - r-ggupset
+  - r-ggimage
+  - r-ggvenndiagram

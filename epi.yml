@@ -16,7 +16,10 @@ dependencies:
   - r-mixomics
   - bioconductor-chipqc
   - bioconductor-diffbind
-  - bioconductor-chipseeker
+  - bioconductor-chipseeker # needs ggupset, ggimage, r-ggvenndiagram
+  - r-ggupset
+  - r-ggimage
+  - r-ggvenndiagram
   - bioconductor-atacseqqc
   - bioconductor-biocparallel
   - bioconductor-clusterprofiler
