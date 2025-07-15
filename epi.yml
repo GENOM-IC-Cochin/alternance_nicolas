@@ -3,7 +3,11 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
-  - r-tidyverse
+  - r-base=4.4.3.*
+  - r-languageserver
+  - r-httpgd
+  - r-tidyverse # dplyr, tidyr, stringr, tibble, ggplot2, readr, purrr, forcats, lubridate
+  - r-ggrepel
   - r-r2html
   - r-cowplot
   - r-ggthemes
@@ -19,6 +23,7 @@ dependencies:
   - bioconductor-org.hs.eg.db
   - bioconductor-txdb.hsapiens.ucsc.hg38.knowngene
   - bioconductor-reactomepa
+  
   - python=3.10.*
   - deeptools
   - bedtools
@@ -27,4 +32,5 @@ dependencies:
   - fastp
   - macs3
   - multiqc
+  - bowtie2 # we add it but it is a fastq-screen dependency so installed automatically with fastq-screen
   - fastq-screen

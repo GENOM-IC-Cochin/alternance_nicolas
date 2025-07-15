@@ -3,7 +3,9 @@ An epigenetic pipeline for data treatment, quality control and analysis of ChIP-
 ## Software and data
 See tools.md for the tools used, pipeline.md for the workflow, and QC.md to understand and interpret the quality controls.
 
-All the software versions can be found in the pixi.toml. Most binaries (samtools, bedtools...) are from bioconda, and are up-to-date with their well-maintained github. Epic2 only isn't being well maintained but still works. (the bioconda is still up-to-date with the github though). 
+Software information can be found in epi.yml or pixi.toml.
+Software versions to recreate environments can be found in conda-lock-linux-64 created with conda-lock (the env works only on linux) or in pixi.lock, created with pixi. 
+Most binaries (samtools, bedtools...) are from bioconda, and are up-to-date with their well-maintained github.
 
 ## Useful Links
 Henikoff protocol :
