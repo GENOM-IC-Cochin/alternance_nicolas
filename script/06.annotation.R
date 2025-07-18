@@ -3,6 +3,7 @@ library(ChIPseeker, include.only = c("annotatePeak", "plotAnnoBar", "plotDistToT
 library(parallel, include.only = "mclapply")
 library(ggplot2)
 library(stringr, include.only = c("str_extract", "str_detect"))
+library(dplyr)
 
 #' Save plots to png files
 #' 
@@ -23,33 +24,23 @@ save_plots = function(peakanno, label, dir='ChIPseeker'){
     if(!is.list(peakanno)){
         print(class(peakanno))
         gganno = ChIPseeker::upsetplot(peakanno, vennpie=TRUE)
-        # gganno <- gganno + theme(
-        #     panel.background = element_rect(fill = "white", color = NA),
-        #     plot.background = element_rect(fill = "white", color = NA)
-        # )
         ggsave(file.path(dir, paste0("upsetvenn_", label,".png")), gganno, 
             width = 3072, height = 1728, units = "px")
-        print("test")
-        png(file.path(dir, paste0("vennpie_", label,".png")),width = 480, height = 480, units = "px")
-        gganno = vennpie(peakanno)
-        dev.off()
-        # ggsave(file.path(dir, paste0("vennpie_", label,".png")), gganno, 
-        #         width = 3072, height = 1728, units = "px")
     }
 }
 
 save_profiles = function(bedfiles, label, dir='ChIPseeker'){
-    gganno = plotAvgProf2(bedfiles, upstream = 3000, downstream = 3000, conf = 0.95,
-              by = "gene", type = "start_site", TxDb = TxDb.Hsapiens.UCSC.hg38.knownGene,
-              facet = "row", nbin = 800)
-    ggsave(file.path(dir, paste0("avgprofile_", label,".png")), gganno, 
-            width = 3072, height = 1728, units = "px")
+    # gganno = plotAvgProf2(bedfiles, upstream = 3000, downstream = 3000, conf = 0.95,
+    #            TxDb = TxDb.Hsapiens.UCSC.hg38.knownGene,
+    #           facet = "row", nbin = 800)
+    # ggsave(file.path(dir, paste0("avgprofile_", label,".png")), gganno, 
+    #         width = 3072, height = 1728, units = "px")
 
     gganno = plotPeakProf2(bedfiles, upstream = 3000, downstream = 3000, conf = 0.95,
-              by = "gene", type = "start_site", TxDb = TxDb.Hsapiens.UCSC.hg38.knownGene,
-              facet = "row", nbin = 800)
+              type="start_site", by='gene', TxDb = TxDb.Hsapiens.UCSC.hg38.knownGene,
+               nbin = 800)
     ggsave(file.path(dir, paste0("peakprofile_", label,".png")), gganno, 
-            width = 3072, height = 1728, units = "px")
+            width = 3072, height = 1728, units = "px", stat = "heatmap")
 }
 setwd(dir = "/datas/PROJETS/2020/NGS20-001/BED")
 dir.create('ChIPseeker')
@@ -61,8 +52,19 @@ peakannolist = mclapply(bedfiles, FUN = annotatePeak, TxDb = TxDb.Hsapiens.UCSC.
 names(peakannolist) = labels
 save(peakannolist, file = "peakannolist.Rdata")
 
+# testing
 peakanno = annotatePeak("H3K4me3_AJ_Rep1_peaks.narrowPeak", TxDb = TxDb.Hsapiens.UCSC.hg38.knownGene)
 save_plots(peakanno, "test")
-mapply(save_plots, peakannolist, label = labels)
+save_profiles("H3K4me3_AJ_Rep1_peaks.narrowPeak", 'test')
+
+
+
+# end testing
+
+
+
+# mapply(save_plots, peakannolist, label = labels)
 filtered_peakannolist = peakannolist[str_detect(labels, "H3K4me3")]
 save_plots(filtered_peakannolist, "H3K4me3")
+filtered_peakannolist = peakannolist[str_detect(labels, "H3K9me3")]
+save_plots(filtered_peakannolist, "H3K9me3")
