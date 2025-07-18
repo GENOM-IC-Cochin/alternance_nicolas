@@ -1,7 +1,6 @@
 ### remove unwanted regions, sort, explicit the pairs, and remove the blacklist
-source config.sh
-blacklist=$work_dir/GENOME/hg38-blacklist.v2.bed
-cd $work_dir/MAP/SAM 
+cd ./MAP/SAM 
+blacklist=../../GENOME/hg38-blacklist.v2.bed
 mkdir ../tmp
 
 listsam=($(ls *.sam))

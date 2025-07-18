@@ -1,5 +1,4 @@
-source ./config.sh
-cd $work_dir/BAM
+cd ./BAM
 
 deeptools_QC() { ## first arg is the title, the rest are bam files
     local title="$1"

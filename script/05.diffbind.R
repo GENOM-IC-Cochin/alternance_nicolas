@@ -3,8 +3,8 @@ library(stringr)
 library(parallel)
 library(R2HTML)
 library(tidyr)
-source('epipipe_module.R') ## for addanno function
-setwd("workdir/BAM")
+source('./script/epipipe_module.R') ## for addanno function
+setwd("./BAM")
 dir.create('ChIPQC')
 
 # get the bamfiles

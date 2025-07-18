@@ -1,5 +1,4 @@
-source config.sh
-cd $work_dir/BAM
+cd ./BAM
 
 listbam=($(ls *.bam))
 len=${#listbam[*]}

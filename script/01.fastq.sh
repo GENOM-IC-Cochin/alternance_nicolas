@@ -1,10 +1,9 @@
 ### We run fastqc, then trim with fastp, then run again fastqc
-source config.sh
-cd $work_dir/raw
+cd ./raw
 output_dir="../fastq"
 mkdir fastqc $output_dir/fastp $output_dir/fastqc
 
-fastqc -t 12 *.fastq.gz -o fastqc
+fastqc -t 12 *.fastq.gz -o fastqc -n multiqc_fastqc_raw
 cd fastqc
 multiqc .
 cd ..

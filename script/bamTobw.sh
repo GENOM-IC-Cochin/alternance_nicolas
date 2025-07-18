@@ -1,5 +1,4 @@
-source ./config.sh
-cd $work_dir/BAM
+cd ./BAM
 
 for bam in *.bam; do
     bamCoverage -b $bam -o bigwig/${bam/.bam/.bw} --normalizeUsing RPGC \

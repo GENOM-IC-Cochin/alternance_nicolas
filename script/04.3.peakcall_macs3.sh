@@ -1,5 +1,4 @@
-source config.sh
-cd $work_dir/BAM
+cd ./BAM
 output_dir=../BED/
 format=BAM # or BAMPE for paired-end
 

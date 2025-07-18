@@ -2,7 +2,7 @@ library(ATACseqQC)
 library(parallel)
 library(R2HTML)
 library(stringr)
-setwd("workdir/MAP/rmdup")
+setwd("./MAP/rmdup")
 
 nThreads <- 12
 bamQCparallel = function(bamfile){

@@ -5,7 +5,7 @@ library(stringr)
 library(ggplot2)
 
 ## get the filenames
-setwd('workdir/BED')
+setwd('./BED')
 filenames = list.files('.', pattern = '\\.broadPeak$')
 basenames = str_extract(filenames, '.*(?=\\.broadPeak)')
 
