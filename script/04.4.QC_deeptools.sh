@@ -8,7 +8,7 @@ deeptools_QC() { ## first arg is the title, the rest are bam files
     echo bam files: ${list[*]}; echo
 
     echo fingerprint
-    plotFingerprint -b ${list[*]} -plot deeptools/fingerprint_$title.png -p $cores --smartLabels -T $title
+    plotFingerprint -b ${list[*]} -plot deeptools/fingerprint_$title.png -p 12 --smartLabels -T $title
 
     echo plotCoverage
     plotCoverage -b ${list[*]} -o deeptools/coverage_$title.png 
