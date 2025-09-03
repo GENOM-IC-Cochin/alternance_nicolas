@@ -38,7 +38,7 @@ add_anno <- function(bedObj){
   return(annodf)
 }
 
-
+#'If there are duplicate genes, add duplicate symbols so that we can mutate it.
 entrezid2symbol <- function(entrezid){ ## clusterProfiler and org.Hs.eg.db
   dico = bitr(entrezid, fromType = "ENTREZID", toType = "SYMBOL", OrgDb = org.Hs.eg.db, drop = F) # get unique symbol
   df = data.frame(ENTREZID=as.character(entrezid))

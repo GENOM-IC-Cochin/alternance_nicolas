@@ -52,7 +52,7 @@ save(chipreport, file = 'ChIPQC/chipreport.Rdata')
 ## df with all the chipqc and samples infomation
 df_chipqc = cbind(QCmetadata(chipObj), QCmetrics(chipObj))%>%
   left_join(samplesheet%>%
-              dplyr::rename(bedPath=Peaks))%>%
+              dplyr::rename(bedPath=Peaks, ID=SampleID))%>%
   mutate(Peaks = as.double(Peaks))%>%
   dplyr::rename("Frip" = "RiP%")%>%
   mutate(ReadsinPeak = Reads*Frip/100)%>%
