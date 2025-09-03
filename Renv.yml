@@ -1,4 +1,4 @@
-name: Renv
+name: conda-Renv
 channels:
   - conda-forge
   - bioconda
@@ -20,8 +20,10 @@ dependencies:
   - bioconductor-org.hs.eg.db
   - bioconductor-txdb.hsapiens.ucsc.hg38.knowngene
   - bioconductor-reactomepa
+  - bioconductor-dose
   - r-languageserver
   - r-httpgd
   - r-ggupset
   - r-ggimage
   - r-ggvenndiagram
+  - conda-lock

@@ -16,7 +16,7 @@ dependencies:
   - r-mixomics
   - bioconductor-chipqc
   - bioconductor-diffbind
-  - bioconductor-chipseeker # needs ggupset, ggimage, r-ggvenndiagram
+  - bioconductor-chipseeker 
   - r-ggupset
   - r-ggimage
   - r-ggvenndiagram
@@ -26,6 +26,7 @@ dependencies:
   - bioconductor-org.hs.eg.db
   - bioconductor-txdb.hsapiens.ucsc.hg38.knowngene
   - bioconductor-reactomepa
+  - bioconductor-dose
   
   - python=3.10.*
   - deeptools
