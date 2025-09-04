@@ -79,7 +79,7 @@ save_boxplot_width = function(bedpaths, ID, peaks_smaller_than = 10000, dir='ChI
     filter(widthPeak<peaks_smaller_than)
   ggbox_width = ggplot(df_widthpeak, aes(y = ID, x = widthPeak)) +
     geom_boxplot()
-  ggsave("ChIPQC/boxplot_widthpeak.png")
+  ggsave("ChIPQC/boxplot_widthpeak.svg", width = 4, height = 4)
 }
 save_boxplot_width(df_chipqc$bedPath, df_chipqc$ID, peaks_smaller_than = 5000)
 
@@ -88,7 +88,7 @@ save_boxplot_width(df_chipqc$bedPath, df_chipqc$ID, peaks_smaller_than = 5000)
 save_covplot = function(bedpath, dir='ChIPQC'){
   id = str_extract(basename(bedpath), ".*(?=_peaks\\.(broadPeak|narrowPeak))")
   ggcov = covplot(bedpath, title=id)
-  ggsave(file.path(dir,paste0('covplot_', id, '.png')), ggcov, width = 7, height = 7)
+  ggsave(file.path(dir,paste0('covplot_', id, '.svg')), ggcov, width = 5, height = 5)
 }
 mapply(save_covplot, samplesheet$Peaks)
 
@@ -99,17 +99,17 @@ save_barplots = function(df_chipqc, dir='ChIPQC'){
     geom_bar(aes(y = ID, x = Peaks), stat = 'identity')+
     ggtitle('Number of peaks')+
     theme_bw()
-  ggsave(file.path(dir,'barplot_nb_peaks.png'), ggbarplot_peaks)
+  ggsave(file.path(dir,'barplot_nb_peaks.svg'), ggbarplot_peaks, height = 4, width = 4)
   ggbarplot_reads = ggplot(df_chipqc)+
     geom_bar(aes(y = ID, x = Reads), stat = 'identity')+
     ggtitle('Number of reads')+
     theme_bw()
-  ggsave(file.path(dir,'barplot_nb_reads.png'), ggbarplot_reads)
+  ggsave(file.path(dir,'barplot_nb_reads.svg'), ggbarplot_reads, height = 4, width = 4)
   ggbarplot_frip = ggplot(df_chipqc)+
     geom_bar(aes(y = ID, x = Frip), stat = 'identity')+
     ggtitle('FRiP')+
     theme_bw()
-  ggsave(file.path(dir,'barplot_frip.png'), ggbarplot_frip)
+  ggsave(file.path(dir,'barplot_frip.svg'), ggbarplot_frip, height = 4, width = 4)
 }
 save_barplots(df_chipqc)
 
