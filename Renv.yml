@@ -26,4 +26,5 @@ dependencies:
   - r-ggupset
   - r-ggimage
   - r-ggvenndiagram
+  - r-svglite
   - conda-lock

@@ -27,6 +27,7 @@ dependencies:
   - bioconductor-txdb.hsapiens.ucsc.hg38.knowngene
   - bioconductor-reactomepa
   - bioconductor-dose
+  - r-svglite
   
   - python=3.10.*
   - deeptools

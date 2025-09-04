@@ -13,7 +13,7 @@
 version: 1
 metadata:
   content_hash:
-    linux-64: 92b43c27783f22713af58947621115dcf1ba3a8c84b4fc6bb8314a042e1fc660
+    linux-64: 024797fd25c3a2e317461fe148453024d3561fe93f12c7df58a0ba4e3a74f435
   channels:
   - url: conda-forge
     used_env_vars: []
@@ -6120,7 +6120,7 @@ package:
   category: main
   optional: false
 - name: r-gargle
-  version: 1.5.2
+  version: 1.6.0
   manager: conda
   platform: linux-64
   dependencies:
@@ -6136,10 +6136,10 @@ package:
     r-rlang: '>=1.0.0'
     r-rstudioapi: ''
     r-withr: ''
-  url: https://conda.anaconda.org/conda-forge/noarch/r-gargle-1.5.2-r44h785f33e_1.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/r-gargle-1.6.0-r44h785f33e_0.conda
   hash:
-    md5: d2b15eb48ff614d6ae9178d5d8c9a374
-    sha256: 96a195fd7ab18bbf95b0bf0eeeb6c0aa5f9431bd23136f2399c1df1c322247ea
+    md5: f7031c3dddb054199153c323b7c485df
+    sha256: c30a66b7611aa9db8ac40d0b376de99f0f8b40c387c76ae200990b19708080f5
   category: main
   optional: false
 - name: r-generics
@@ -8343,13 +8343,13 @@ package:
   category: main
   optional: false
 - name: r-roxygen2
-  version: 7.3.2
+  version: 7.3.3
   manager: conda
   platform: linux-64
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
-    libgcc-ng: '>=12'
-    libstdcxx-ng: '>=12'
+    libgcc: '>=14'
+    libstdcxx: '>=14'
     r-base: '>=4.4,<4.5.0a0'
     r-brew: ''
     r-commonmark: ''
@@ -8364,10 +8364,10 @@ package:
     r-stringi: ''
     r-stringr: '>=1.0.0'
     r-xml2: ''
-  url: https://conda.anaconda.org/conda-forge/linux-64/r-roxygen2-7.3.2-r44h0d4f4ea_1.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/r-roxygen2-7.3.3-r44h3697838_0.conda
   hash:
-    md5: 8e2b153ef0e82de9e24d90e67450d76a
-    sha256: 8af60074819f7bbd375f4ea13ec93936a35d0b93abf698419b0b28a3d1e589fc
+    md5: 5cd160d1a1bde163f64fba95dbd36699
+    sha256: b94fb1974fffb4ae403fef7941aa6fe13617935834d3c6bc83c59e0dc3983d5d
   category: main
   optional: false
 - name: r-rprojroot
@@ -8669,6 +8669,30 @@ package:
   hash:
     md5: 3d09c679cd1b40ca04dc601564d8c051
     sha256: 0aa5dd5ca96a76aa35b80aaee8c354c8a198d5ed59925a224abfd9b83cb4947b
+  category: main
+  optional: false
+- name: r-svglite
+  version: 2.2.1
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    libgcc: '>=14'
+    libpng: '>=1.6.50,<1.7.0a0'
+    libstdcxx: '>=14'
+    libzlib: '>=1.3.1,<2.0a0'
+    r-base: '>=4.4,<4.5.0a0'
+    r-base64enc: ''
+    r-cli: ''
+    r-cpp11: ''
+    r-lifecycle: ''
+    r-rlang: '>=1.1.0'
+    r-systemfonts: '>=1.2.3'
+    r-textshaping: '>=0.3.0'
+  url: https://conda.anaconda.org/conda-forge/linux-64/r-svglite-2.2.1-r44h8ff94db_0.conda
+  hash:
+    md5: 7915b0c7c55ad7e8296cb603e5d4ef6e
+    sha256: c95927ed92157599a9062ee3ff3f1eeb330778136b51fcbbd590aeda7e64154d
   category: main
   optional: false
 - name: r-sys
@@ -9658,21 +9682,21 @@ package:
   category: main
   optional: false
 - name: tiktoken
-  version: 0.9.0
+  version: 0.11.0
   manager: conda
   platform: linux-64
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
-    libgcc: '>=13'
-    libstdcxx: '>=13'
+    libgcc: '>=14'
+    libstdcxx: '>=14'
     python: '>=3.10,<3.11.0a0'
     python_abi: 3.10.*
     regex: '>=2022.1.18'
     requests: '>=2.26.0'
-  url: https://conda.anaconda.org/conda-forge/linux-64/tiktoken-0.9.0-py310h6e8e937_0.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/tiktoken-0.11.0-py310h790759e_0.conda
   hash:
-    md5: 2aec589cdeedee4c38853d2bb643834d
-    sha256: aa515186acd8ebee6f92563457da8dc64e1d764ae344f5ff81b84ee139045cf8
+    md5: 0e6b0b7f1cb929d43455fc440458c6b0
+    sha256: 77ace1efaa540a7db1fb34fb1c93dcd6696e01b05feb1aca1509102ff1e28950
   category: main
   optional: false
 - name: tk

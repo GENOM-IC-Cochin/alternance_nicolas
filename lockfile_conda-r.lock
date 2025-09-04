@@ -13,7 +13,7 @@
 version: 1
 metadata:
   content_hash:
-    linux-64: 55474c0322395e6881dc76d6f2fe35dfc7fc5ad5180fb52b6b7ad83c27136209
+    linux-64: e79dafa3e0f44d7cb17d31fc91c76c80bdaab1fd556776c31a5984181293d1b0
   channels:
   - url: conda-forge
     used_env_vars: []
@@ -2296,10 +2296,10 @@ package:
     openssl: '>=3.5.2,<4.0a0'
     python: '>=3.13,<3.14.0a0'
     python_abi: 3.13.*
-  url: https://conda.anaconda.org/conda-forge/linux-64/cryptography-45.0.7-py313hafb0bba_0.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/cryptography-45.0.7-py313hafb0bba_1.conda
   hash:
-    md5: b945743a3495d1f49c3f0dab78fb6c06
-    sha256: 837a835b70d49156000bd07efe0c40a904c6096b0ecad09bcc7e9dc35a90309f
+    md5: 5550fcb08b89b0c7d565d39a5f666225
+    sha256: d22b2798369956e8c8d3de5deaf4312c63fdbfbf5764be57b00db52169d77b67
   category: main
   optional: false
 - name: curl
@@ -3610,21 +3610,21 @@ package:
   category: main
   optional: false
 - name: libnghttp2
-  version: 1.64.0
+  version: 1.67.0
   manager: conda
   platform: linux-64
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
-    c-ares: '>=1.32.3,<2.0a0'
+    c-ares: '>=1.34.5,<2.0a0'
     libev: '>=4.33,<5.0a0'
-    libgcc: '>=13'
-    libstdcxx: '>=13'
+    libgcc: '>=14'
+    libstdcxx: '>=14'
     libzlib: '>=1.3.1,<2.0a0'
-    openssl: '>=3.3.2,<4.0a0'
-  url: https://conda.anaconda.org/conda-forge/linux-64/libnghttp2-1.64.0-h161d5f1_0.conda
+    openssl: '>=3.5.2,<4.0a0'
+  url: https://conda.anaconda.org/conda-forge/linux-64/libnghttp2-1.67.0-had1ee68_0.conda
   hash:
-    md5: 19e57602824042dfd0446292ef90488b
-    sha256: b0f2b3695b13a989f75d8fd7f4778e1c7aabe3b36db83f0fe80b2cd812c0e975
+    md5: b499ce4b026493a13774bcf0f4c33849
+    sha256: a4a7dab8db4dc81c736e9a9b42bdfd97b087816e029e221380511960ac46c690
   category: main
   optional: false
 - name: libopenblas
@@ -3927,15 +3927,15 @@ package:
   category: main
   optional: false
 - name: more-itertools
-  version: 10.7.0
+  version: 10.8.0
   manager: conda
   platform: linux-64
   dependencies:
-    python: '>=3.9'
-  url: https://conda.anaconda.org/conda-forge/noarch/more-itertools-10.7.0-pyhd8ed1ab_0.conda
+    python: '>=3.10'
+  url: https://conda.anaconda.org/conda-forge/noarch/more-itertools-10.8.0-pyhd8ed1ab_0.conda
   hash:
-    md5: 7c65a443d58beb0518c35b26c70e201d
-    sha256: d0c2253dcb1da6c235797b57d29de688dabc2e48cc49645b1cff2b52b7907428
+    md5: d7620a15dc400b448e1c88a981b23ddd
+    sha256: fabe81c8f8f3e1d0ef227fc1306526c76189b3f1175f12302c707e0972dd707c
   category: main
   optional: false
 - name: msgpack-python
@@ -4209,31 +4209,31 @@ package:
   category: main
   optional: false
 - name: python
-  version: 3.13.5
+  version: 3.13.7
   manager: conda
   platform: linux-64
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
     bzip2: '>=1.0.8,<2.0a0'
     ld_impl_linux-64: '>=2.36.1'
-    libexpat: '>=2.7.0,<3.0a0'
+    libexpat: '>=2.7.1,<3.0a0'
     libffi: '>=3.4.6,<3.5.0a0'
-    libgcc: '>=13'
+    libgcc: '>=14'
     liblzma: '>=5.8.1,<6.0a0'
     libmpdec: '>=4.0.0,<5.0a0'
-    libsqlite: '>=3.50.1,<4.0a0'
+    libsqlite: '>=3.50.4,<4.0a0'
     libuuid: '>=2.38.1,<3.0a0'
     libzlib: '>=1.3.1,<2.0a0'
     ncurses: '>=6.5,<7.0a0'
-    openssl: '>=3.5.0,<4.0a0'
+    openssl: '>=3.5.2,<4.0a0'
     python_abi: 3.13.*
     readline: '>=8.2,<9.0a0'
     tk: '>=8.6.13,<8.7.0a0'
     tzdata: ''
-  url: https://conda.anaconda.org/conda-forge/linux-64/python-3.13.5-hec9711d_102_cp313.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/python-3.13.7-h2b335a9_100_cp313.conda
   hash:
-    md5: 89e07d92cf50743886f41638d58c4328
-    sha256: c2cdcc98ea3cbf78240624e4077e164dc9d5588eefb044b4097c3df54d24d504
+    md5: 724dcf9960e933838247971da07fe5cf
+    sha256: 16cc30a5854f31ca6c3688337d34e37a79cdc518a06375fe3482ea8e2d6b34c8
   category: main
   optional: false
 - name: python-build
@@ -5395,7 +5395,7 @@ package:
   category: main
   optional: false
 - name: r-gargle
-  version: 1.5.2
+  version: 1.6.0
   manager: conda
   platform: linux-64
   dependencies:
@@ -5411,10 +5411,10 @@ package:
     r-rlang: '>=1.0.0'
     r-rstudioapi: ''
     r-withr: ''
-  url: https://conda.anaconda.org/conda-forge/noarch/r-gargle-1.5.2-r44h785f33e_1.conda
+  url: https://conda.anaconda.org/conda-forge/noarch/r-gargle-1.6.0-r44h785f33e_0.conda
   hash:
-    md5: d2b15eb48ff614d6ae9178d5d8c9a374
-    sha256: 96a195fd7ab18bbf95b0bf0eeeb6c0aa5f9431bd23136f2399c1df1c322247ea
+    md5: f7031c3dddb054199153c323b7c485df
+    sha256: c30a66b7611aa9db8ac40d0b376de99f0f8b40c387c76ae200990b19708080f5
   category: main
   optional: false
 - name: r-generics
@@ -7618,13 +7618,13 @@ package:
   category: main
   optional: false
 - name: r-roxygen2
-  version: 7.3.2
+  version: 7.3.3
   manager: conda
   platform: linux-64
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
-    libgcc-ng: '>=12'
-    libstdcxx-ng: '>=12'
+    libgcc: '>=14'
+    libstdcxx: '>=14'
     r-base: '>=4.4,<4.5.0a0'
     r-brew: ''
     r-commonmark: ''
@@ -7639,10 +7639,10 @@ package:
     r-stringi: ''
     r-stringr: '>=1.0.0'
     r-xml2: ''
-  url: https://conda.anaconda.org/conda-forge/linux-64/r-roxygen2-7.3.2-r44h0d4f4ea_1.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/r-roxygen2-7.3.3-r44h3697838_0.conda
   hash:
-    md5: 8e2b153ef0e82de9e24d90e67450d76a
-    sha256: 8af60074819f7bbd375f4ea13ec93936a35d0b93abf698419b0b28a3d1e589fc
+    md5: 5cd160d1a1bde163f64fba95dbd36699
+    sha256: b94fb1974fffb4ae403fef7941aa6fe13617935834d3c6bc83c59e0dc3983d5d
   category: main
   optional: false
 - name: r-rprojroot
@@ -7946,6 +7946,30 @@ package:
     sha256: 0aa5dd5ca96a76aa35b80aaee8c354c8a198d5ed59925a224abfd9b83cb4947b
   category: main
   optional: false
+- name: r-svglite
+  version: 2.2.1
+  manager: conda
+  platform: linux-64
+  dependencies:
+    __glibc: '>=2.17,<3.0.a0'
+    libgcc: '>=14'
+    libpng: '>=1.6.50,<1.7.0a0'
+    libstdcxx: '>=14'
+    libzlib: '>=1.3.1,<2.0a0'
+    r-base: '>=4.4,<4.5.0a0'
+    r-base64enc: ''
+    r-cli: ''
+    r-cpp11: ''
+    r-lifecycle: ''
+    r-rlang: '>=1.1.0'
+    r-systemfonts: '>=1.2.3'
+    r-textshaping: '>=0.3.0'
+  url: https://conda.anaconda.org/conda-forge/linux-64/r-svglite-2.2.1-r44h8ff94db_0.conda
+  hash:
+    md5: 7915b0c7c55ad7e8296cb603e5d4ef6e
+    sha256: c95927ed92157599a9062ee3ff3f1eeb330778136b51fcbbd590aeda7e64154d
+  category: main
+  optional: false
 - name: r-sys
   version: 3.4.3
   manager: conda
@@ -7982,7 +8006,7 @@ package:
   category: main
   optional: false
 - name: r-textshaping
-  version: 1.0.2
+  version: 1.0.3
   manager: conda
   platform: linux-64
   dependencies:
@@ -7998,10 +8022,10 @@ package:
     r-lifecycle: ''
     r-stringi: ''
     r-systemfonts: '>=1.1.0'
-  url: https://conda.anaconda.org/conda-forge/linux-64/r-textshaping-1.0.2-r44h74f4acd_0.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/r-textshaping-1.0.3-r44h74f4acd_0.conda
   hash:
-    md5: 6b6aba1172a0b6c20b858531845412b8
-    sha256: 46e181613edba85c4aafc55ecd1a7dceb6fa7195bbb8562fdbace7c371b7d559
+    md5: 6d7bec5b63b4bbe54389e5073eb03783
+    sha256: 390723c67797095af74a780dbdc21747ef82a55f2450ab926da5d493f3a49e12
   category: main
   optional: false
 - name: r-tfmpvalue
@@ -8583,25 +8607,25 @@ package:
     python: '>=3.13,<3.14.0a0'
     python_abi: 3.13.*
     ruamel.yaml.clib: '>=0.1.2'
-  url: https://conda.anaconda.org/conda-forge/linux-64/ruamel.yaml-0.18.15-py313h07c4f96_0.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/ruamel.yaml-0.18.15-py313h07c4f96_1.conda
   hash:
-    md5: 0c55cd89145a45f9abe320452c4a806d
-    sha256: 078094202e68c316f3c45e0d49e8289898eb5154d05dd324dd0de0f8a5625fbc
+    md5: ac75ef5019230e7f953a752241c5af1f
+    sha256: 250ecee3028b283d66174ee201d6e9c9476d6ef0b7683c1752aca49dd2b7168e
   category: main
   optional: false
 - name: ruamel.yaml.clib
-  version: 0.2.8
+  version: 0.2.12
   manager: conda
   platform: linux-64
   dependencies:
     __glibc: '>=2.17,<3.0.a0'
-    libgcc: '>=13'
+    libgcc: '>=14'
     python: '>=3.13,<3.14.0a0'
     python_abi: 3.13.*
-  url: https://conda.anaconda.org/conda-forge/linux-64/ruamel.yaml.clib-0.2.8-py313h536fd9c_1.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/ruamel.yaml.clib-0.2.12-py313h07c4f96_1.conda
   hash:
-    md5: d3400df9c9d0b58368bc0c0fc2591c39
-    sha256: ef739ff0b07df6406efcb49eed327d931d4dfa6072f98def6a0ae700e584a338
+    md5: 4b32c72300aff010ef2174a337a6fe44
+    sha256: bcbc563502fb3f0f9b30342711f10571295d7399cad4fcc9aeb26eb1f99f679a
   category: main
   optional: false
 - name: secretstorage
@@ -8612,12 +8636,12 @@ package:
     cryptography: ''
     dbus: ''
     jeepney: '>=0.6'
-    python: '>=3.13.0rc1,<3.14.0a0'
+    python: '>=3.13,<3.14.0a0'
     python_abi: 3.13.*
-  url: https://conda.anaconda.org/conda-forge/linux-64/secretstorage-3.3.3-py313h78bf25f_3.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/secretstorage-3.3.3-py313h78bf25f_4.conda
   hash:
-    md5: 813e01c086f6c4e134e13ef25b02df8c
-    sha256: 7f548e147e14ce743a796aa5f26aba11f82c14ab53ab25b48f35974ca48f6ac7
+    md5: 366f3c74d763c74b1f6fbb4d9686d91c
+    sha256: ceeff8ae662030a74206f10a09d8534f4a2639d09031aec1b13806d1a08895b6
   category: main
   optional: false
 - name: sed
@@ -9226,10 +9250,10 @@ package:
     python: '>=3.13,<3.14.0a0'
     python_abi: 3.13.*
     zstd: '>=1.5.7,<1.6.0a0'
-  url: https://conda.anaconda.org/conda-forge/linux-64/zstandard-0.24.0-py313h736c1ce_0.conda
+  url: https://conda.anaconda.org/conda-forge/linux-64/zstandard-0.24.0-py313h736c1ce_1.conda
   hash:
-    md5: 1a9c11ad2df363d880ae4ef365651411
-    sha256: 386601afed2c209d2acdf44a7875aaf5036ef83ce4b5fb5457897db7d7b60741
+    md5: 2ca7715c89929da3d648144f8b34cf99
+    sha256: 5a148ac6fc01e41e635e1e5ac4a0fb834e29599a737cd5dddec98ae393bf9efc
   category: main
   optional: false
 - name: zstd
