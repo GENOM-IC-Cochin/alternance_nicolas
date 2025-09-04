@@ -52,17 +52,6 @@ peakannolist = mclapply(bedfiles, FUN = annotatePeak, TxDb = TxDb.Hsapiens.UCSC.
 names(peakannolist) = labels
 save(peakannolist, file = "peakannolist.Rdata")
 
-# testing
-peakanno = annotatePeak("H3K4me3_AJ_Rep1_peaks.narrowPeak", TxDb = TxDb.Hsapiens.UCSC.hg38.knownGene)
-save_plots(peakanno, "test")
-save_profiles("H3K4me3_AJ_Rep1_peaks.narrowPeak", 'test')
-
-
-
-# end testing
-
-
-
 # mapply(save_plots, peakannolist, label = labels)
 filtered_peakannolist = peakannolist[str_detect(labels, "H3K4me3")]
 save_plots(filtered_peakannolist, "H3K4me3")

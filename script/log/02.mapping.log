@@ -1,0 +1,341 @@
+1 / 20 : Starting bowtie2 mapping on FOXL2S101A-DOX1_R1.clean.fastq.gz and FOXL2S101A-DOX1_R2.clean.fastq.gz
+23432863 reads; of these:
+  23432863 (100.00%) were paired; of these:
+    8548285 (36.48%) aligned concordantly 0 times
+    12172640 (51.95%) aligned concordantly exactly 1 time
+    2711938 (11.57%) aligned concordantly >1 times
+    ----
+    8548285 pairs aligned concordantly 0 times; of these:
+      2906460 (34.00%) aligned discordantly 1 time
+    ----
+    5641825 pairs aligned 0 times concordantly or discordantly; of these:
+      11283650 mates make up the pairs; of these:
+        6873859 (60.92%) aligned 0 times
+        1625751 (14.41%) aligned exactly 1 time
+        2784040 (24.67%) aligned >1 times
+85.33% overall alignment rate
+Mapping finished successfully for FOXL2S101A-DOX1_R1.clean.fastq.gz and FOXL2S101A-DOX1_R2.clean.fastq.gz Fri Jul 18 14:05:15 UTC 2025
+2 / 20 : Starting bowtie2 mapping on FOXL2S101A-DOX2_R1.clean.fastq.gz and FOXL2S101A-DOX2_R2.clean.fastq.gz
+16961454 reads; of these:
+  16961454 (100.00%) were paired; of these:
+    6674695 (39.35%) aligned concordantly 0 times
+    8612004 (50.77%) aligned concordantly exactly 1 time
+    1674755 (9.87%) aligned concordantly >1 times
+    ----
+    6674695 pairs aligned concordantly 0 times; of these:
+      2905697 (43.53%) aligned discordantly 1 time
+    ----
+    3768998 pairs aligned 0 times concordantly or discordantly; of these:
+      7537996 mates make up the pairs; of these:
+        3106766 (41.21%) aligned 0 times
+        1597945 (21.20%) aligned exactly 1 time
+        2833285 (37.59%) aligned >1 times
+90.84% overall alignment rate
+Mapping finished successfully for FOXL2S101A-DOX2_R1.clean.fastq.gz and FOXL2S101A-DOX2_R2.clean.fastq.gz Fri Jul 18 14:56:46 UTC 2025
+3 / 20 : Starting bowtie2 mapping on FOXL2S101A-DOX3_R1.clean.fastq.gz and FOXL2S101A-DOX3_R2.clean.fastq.gz
+19990353 reads; of these:
+  19990353 (100.00%) were paired; of these:
+    7472815 (37.38%) aligned concordantly 0 times
+    10411582 (52.08%) aligned concordantly exactly 1 time
+    2105956 (10.53%) aligned concordantly >1 times
+    ----
+    7472815 pairs aligned concordantly 0 times; of these:
+      3687872 (49.35%) aligned discordantly 1 time
+    ----
+    3784943 pairs aligned 0 times concordantly or discordantly; of these:
+      7569886 mates make up the pairs; of these:
+        1694168 (22.38%) aligned 0 times
+        2244854 (29.66%) aligned exactly 1 time
+        3630864 (47.96%) aligned >1 times
+95.76% overall alignment rate
+Mapping finished successfully for FOXL2S101A-DOX3_R1.clean.fastq.gz and FOXL2S101A-DOX3_R2.clean.fastq.gz Fri Jul 18 15:59:32 UTC 2025
+4 / 20 : Starting bowtie2 mapping on FOXL2S101D-DOX1_R1.clean.fastq.gz and FOXL2S101D-DOX1_R2.clean.fastq.gz
+8056251 reads; of these:
+  8056251 (100.00%) were paired; of these:
+    3713359 (46.09%) aligned concordantly 0 times
+    3357713 (41.68%) aligned concordantly exactly 1 time
+    985179 (12.23%) aligned concordantly >1 times
+    ----
+    3713359 pairs aligned concordantly 0 times; of these:
+      398129 (10.72%) aligned discordantly 1 time
+    ----
+    3315230 pairs aligned 0 times concordantly or discordantly; of these:
+      6630460 mates make up the pairs; of these:
+        6016793 (90.74%) aligned 0 times
+        234068 (3.53%) aligned exactly 1 time
+        379599 (5.73%) aligned >1 times
+62.66% overall alignment rate
+Mapping finished successfully for FOXL2S101D-DOX1_R1.clean.fastq.gz and FOXL2S101D-DOX1_R2.clean.fastq.gz Fri Jul 18 16:13:37 UTC 2025
+5 / 20 : Starting bowtie2 mapping on FOXL2S101D-DOX2_R1.clean.fastq.gz and FOXL2S101D-DOX2_R2.clean.fastq.gz
+12895279 reads; of these:
+  12895279 (100.00%) were paired; of these:
+    5295655 (41.07%) aligned concordantly 0 times
+    6187521 (47.98%) aligned concordantly exactly 1 time
+    1412103 (10.95%) aligned concordantly >1 times
+    ----
+    5295655 pairs aligned concordantly 0 times; of these:
+      1644753 (31.06%) aligned discordantly 1 time
+    ----
+    3650902 pairs aligned 0 times concordantly or discordantly; of these:
+      7301804 mates make up the pairs; of these:
+        4862099 (66.59%) aligned 0 times
+        903422 (12.37%) aligned exactly 1 time
+        1536283 (21.04%) aligned >1 times
+81.15% overall alignment rate
+Mapping finished successfully for FOXL2S101D-DOX2_R1.clean.fastq.gz and FOXL2S101D-DOX2_R2.clean.fastq.gz Fri Jul 18 16:45:35 UTC 2025
+6 / 20 : Starting bowtie2 mapping on FOXL2S101D-DOX3_R1.clean.fastq.gz and FOXL2S101D-DOX3_R2.clean.fastq.gz
+20776270 reads; of these:
+  20776270 (100.00%) were paired; of these:
+    5721893 (27.54%) aligned concordantly 0 times
+    12556082 (60.43%) aligned concordantly exactly 1 time
+    2498295 (12.02%) aligned concordantly >1 times
+    ----
+    5721893 pairs aligned concordantly 0 times; of these:
+      2858966 (49.97%) aligned discordantly 1 time
+    ----
+    2862927 pairs aligned 0 times concordantly or discordantly; of these:
+      5725854 mates make up the pairs; of these:
+        1439543 (25.14%) aligned 0 times
+        1496472 (26.14%) aligned exactly 1 time
+        2789839 (48.72%) aligned >1 times
+96.54% overall alignment rate
+Mapping finished successfully for FOXL2S101D-DOX3_R1.clean.fastq.gz and FOXL2S101D-DOX3_R2.clean.fastq.gz Fri Jul 18 17:51:31 UTC 2025
+7 / 20 : Starting bowtie2 mapping on FOXL2WT-DOX1_R1.clean.fastq.gz and FOXL2WT-DOX1_R2.clean.fastq.gz
+11852186 reads; of these:
+  11852186 (100.00%) were paired; of these:
+    3925090 (33.12%) aligned concordantly 0 times
+    6705028 (56.57%) aligned concordantly exactly 1 time
+    1222068 (10.31%) aligned concordantly >1 times
+    ----
+    3925090 pairs aligned concordantly 0 times; of these:
+      2038584 (51.94%) aligned discordantly 1 time
+    ----
+    1886506 pairs aligned 0 times concordantly or discordantly; of these:
+      3773012 mates make up the pairs; of these:
+        816608 (21.64%) aligned 0 times
+        1042031 (27.62%) aligned exactly 1 time
+        1914373 (50.74%) aligned >1 times
+96.56% overall alignment rate
+Mapping finished successfully for FOXL2WT-DOX1_R1.clean.fastq.gz and FOXL2WT-DOX1_R2.clean.fastq.gz Fri Jul 18 18:29:01 UTC 2025
+8 / 20 : Starting bowtie2 mapping on FOXL2WT-DOX2_R1.clean.fastq.gz and FOXL2WT-DOX2_R2.clean.fastq.gz
+10860242 reads; of these:
+  10860242 (100.00%) were paired; of these:
+    3746174 (34.49%) aligned concordantly 0 times
+    6076762 (55.95%) aligned concordantly exactly 1 time
+    1037306 (9.55%) aligned concordantly >1 times
+    ----
+    3746174 pairs aligned concordantly 0 times; of these:
+      2069752 (55.25%) aligned discordantly 1 time
+    ----
+    1676422 pairs aligned 0 times concordantly or discordantly; of these:
+      3352844 mates make up the pairs; of these:
+        697054 (20.79%) aligned 0 times
+        942713 (28.12%) aligned exactly 1 time
+        1713077 (51.09%) aligned >1 times
+96.79% overall alignment rate
+Mapping finished successfully for FOXL2WT-DOX2_R1.clean.fastq.gz and FOXL2WT-DOX2_R2.clean.fastq.gz Fri Jul 18 19:01:12 UTC 2025
+9 / 20 : Starting bowtie2 mapping on FOXL2WT-DOX3_R1.clean.fastq.gz and FOXL2WT-DOX3_R2.clean.fastq.gz
+13759387 reads; of these:
+  13759387 (100.00%) were paired; of these:
+    3873771 (28.15%) aligned concordantly 0 times
+    8335757 (60.58%) aligned concordantly exactly 1 time
+    1549859 (11.26%) aligned concordantly >1 times
+    ----
+    3873771 pairs aligned concordantly 0 times; of these:
+      2174772 (56.14%) aligned discordantly 1 time
+    ----
+    1698999 pairs aligned 0 times concordantly or discordantly; of these:
+      3397998 mates make up the pairs; of these:
+        842510 (24.79%) aligned 0 times
+        840100 (24.72%) aligned exactly 1 time
+        1715388 (50.48%) aligned >1 times
+96.94% overall alignment rate
+Mapping finished successfully for FOXL2WT-DOX3_R1.clean.fastq.gz and FOXL2WT-DOX3_R2.clean.fastq.gz Fri Jul 18 19:39:19 UTC 2025
+10 / 20 : Starting bowtie2 mapping on FOXL2deltaCter-DOX1_R1.clean.fastq.gz and FOXL2deltaCter-DOX1_R2.clean.fastq.gz
+18209861 reads; of these:
+  18209861 (100.00%) were paired; of these:
+    6996773 (38.42%) aligned concordantly 0 times
+    9236180 (50.72%) aligned concordantly exactly 1 time
+    1976908 (10.86%) aligned concordantly >1 times
+    ----
+    6996773 pairs aligned concordantly 0 times; of these:
+      2847546 (40.70%) aligned discordantly 1 time
+    ----
+    4149227 pairs aligned 0 times concordantly or discordantly; of these:
+      8298454 mates make up the pairs; of these:
+        3872086 (46.66%) aligned 0 times
+        1713280 (20.65%) aligned exactly 1 time
+        2713088 (32.69%) aligned >1 times
+89.37% overall alignment rate
+Mapping finished successfully for FOXL2deltaCter-DOX1_R1.clean.fastq.gz and FOXL2deltaCter-DOX1_R2.clean.fastq.gz Fri Jul 18 20:29:49 UTC 2025
+11 / 20 : Starting bowtie2 mapping on FOXL2deltaCter-DOX2_R1.clean.fastq.gz and FOXL2deltaCter-DOX2_R2.clean.fastq.gz
+18563232 reads; of these:
+  18563232 (100.00%) were paired; of these:
+    5814621 (31.32%) aligned concordantly 0 times
+    10561754 (56.90%) aligned concordantly exactly 1 time
+    2186857 (11.78%) aligned concordantly >1 times
+    ----
+    5814621 pairs aligned concordantly 0 times; of these:
+      2299344 (39.54%) aligned discordantly 1 time
+    ----
+    3515277 pairs aligned 0 times concordantly or discordantly; of these:
+      7030554 mates make up the pairs; of these:
+        3954636 (56.25%) aligned 0 times
+        1125091 (16.00%) aligned exactly 1 time
+        1950827 (27.75%) aligned >1 times
+89.35% overall alignment rate
+Mapping finished successfully for FOXL2deltaCter-DOX2_R1.clean.fastq.gz and FOXL2deltaCter-DOX2_R2.clean.fastq.gz Fri Jul 18 21:18:07 UTC 2025
+12 / 20 : Starting bowtie2 mapping on FOXL2deltaCter-DOX3_R1.clean.fastq.gz and FOXL2deltaCter-DOX3_R2.clean.fastq.gz
+21494905 reads; of these:
+  21494905 (100.00%) were paired; of these:
+    6578205 (30.60%) aligned concordantly 0 times
+    12610866 (58.67%) aligned concordantly exactly 1 time
+    2305834 (10.73%) aligned concordantly >1 times
+    ----
+    6578205 pairs aligned concordantly 0 times; of these:
+      3328244 (50.60%) aligned discordantly 1 time
+    ----
+    3249961 pairs aligned 0 times concordantly or discordantly; of these:
+      6499922 mates make up the pairs; of these:
+        2037706 (31.35%) aligned 0 times
+        1600416 (24.62%) aligned exactly 1 time
+        2861800 (44.03%) aligned >1 times
+95.26% overall alignment rate
+Mapping finished successfully for FOXL2deltaCter-DOX3_R1.clean.fastq.gz and FOXL2deltaCter-DOX3_R2.clean.fastq.gz Fri Jul 18 22:22:07 UTC 2025
+13 / 20 : Starting bowtie2 mapping on Input-FOXL2S101A1_R1.clean.fastq.gz and Input-FOXL2S101A1_R2.clean.fastq.gz
+20850734 reads; of these:
+  20850734 (100.00%) were paired; of these:
+    1383730 (6.64%) aligned concordantly 0 times
+    16552353 (79.38%) aligned concordantly exactly 1 time
+    2914651 (13.98%) aligned concordantly >1 times
+    ----
+    1383730 pairs aligned concordantly 0 times; of these:
+      818416 (59.15%) aligned discordantly 1 time
+    ----
+    565314 pairs aligned 0 times concordantly or discordantly; of these:
+      1130628 mates make up the pairs; of these:
+        275445 (24.36%) aligned 0 times
+        289224 (25.58%) aligned exactly 1 time
+        565959 (50.06%) aligned >1 times
+99.34% overall alignment rate
+Mapping finished successfully for Input-FOXL2S101A1_R1.clean.fastq.gz and Input-FOXL2S101A1_R2.clean.fastq.gz Fri Jul 18 23:05:14 UTC 2025
+14 / 20 : Starting bowtie2 mapping on Input-FOXL2S101D2_R1.clean.fastq.gz and Input-FOXL2S101D2_R2.clean.fastq.gz
+16966175 reads; of these:
+  16966175 (100.00%) were paired; of these:
+    1507554 (8.89%) aligned concordantly 0 times
+    13201487 (77.81%) aligned concordantly exactly 1 time
+    2257134 (13.30%) aligned concordantly >1 times
+    ----
+    1507554 pairs aligned concordantly 0 times; of these:
+      920325 (61.05%) aligned discordantly 1 time
+    ----
+    587229 pairs aligned 0 times concordantly or discordantly; of these:
+      1174458 mates make up the pairs; of these:
+        227894 (19.40%) aligned 0 times
+        318733 (27.14%) aligned exactly 1 time
+        627831 (53.46%) aligned >1 times
+99.33% overall alignment rate
+Mapping finished successfully for Input-FOXL2S101D2_R1.clean.fastq.gz and Input-FOXL2S101D2_R2.clean.fastq.gz Fri Jul 18 23:40:57 UTC 2025
+15 / 20 : Starting bowtie2 mapping on Input-FOXL2WT3_R1.clean.fastq.gz and Input-FOXL2WT3_R2.clean.fastq.gz
+28607143 reads; of these:
+  28607143 (100.00%) were paired; of these:
+    2002326 (7.00%) aligned concordantly 0 times
+    22370906 (78.20%) aligned concordantly exactly 1 time
+    4233911 (14.80%) aligned concordantly >1 times
+    ----
+    2002326 pairs aligned concordantly 0 times; of these:
+      1177620 (58.81%) aligned discordantly 1 time
+    ----
+    824706 pairs aligned 0 times concordantly or discordantly; of these:
+      1649412 mates make up the pairs; of these:
+        392898 (23.82%) aligned 0 times
+        415308 (25.18%) aligned exactly 1 time
+        841206 (51.00%) aligned >1 times
+99.31% overall alignment rate
+Mapping finished successfully for Input-FOXL2WT3_R1.clean.fastq.gz and Input-FOXL2WT3_R2.clean.fastq.gz Sat Jul 19 00:41:02 UTC 2025
+16 / 20 : Starting bowtie2 mapping on Input-FOXL2deltaCter3_R1.clean.fastq.gz and Input-FOXL2deltaCter3_R2.clean.fastq.gz
+13161729 reads; of these:
+  13161729 (100.00%) were paired; of these:
+    1946208 (14.79%) aligned concordantly 0 times
+    9431827 (71.66%) aligned concordantly exactly 1 time
+    1783694 (13.55%) aligned concordantly >1 times
+    ----
+    1946208 pairs aligned concordantly 0 times; of these:
+      1046043 (53.75%) aligned discordantly 1 time
+    ----
+    900165 pairs aligned 0 times concordantly or discordantly; of these:
+      1800330 mates make up the pairs; of these:
+        453920 (25.21%) aligned 0 times
+        465315 (25.85%) aligned exactly 1 time
+        881095 (48.94%) aligned >1 times
+98.28% overall alignment rate
+Mapping finished successfully for Input-FOXL2deltaCter3_R1.clean.fastq.gz and Input-FOXL2deltaCter3_R2.clean.fastq.gz Sat Jul 19 01:11:11 UTC 2025
+17 / 20 : Starting bowtie2 mapping on Input-VecteurVide3_R1.clean.fastq.gz and Input-VecteurVide3_R2.clean.fastq.gz
+22033040 reads; of these:
+  22033040 (100.00%) were paired; of these:
+    1809772 (8.21%) aligned concordantly 0 times
+    17078083 (77.51%) aligned concordantly exactly 1 time
+    3145185 (14.27%) aligned concordantly >1 times
+    ----
+    1809772 pairs aligned concordantly 0 times; of these:
+      1104561 (61.03%) aligned discordantly 1 time
+    ----
+    705211 pairs aligned 0 times concordantly or discordantly; of these:
+      1410422 mates make up the pairs; of these:
+        303723 (21.53%) aligned 0 times
+        366089 (25.96%) aligned exactly 1 time
+        740610 (52.51%) aligned >1 times
+99.31% overall alignment rate
+Mapping finished successfully for Input-VecteurVide3_R1.clean.fastq.gz and Input-VecteurVide3_R2.clean.fastq.gz Sat Jul 19 01:57:02 UTC 2025
+18 / 20 : Starting bowtie2 mapping on VecteurVide-DOX1_R1.clean.fastq.gz and VecteurVide-DOX1_R2.clean.fastq.gz
+12337040 reads; of these:
+  12337040 (100.00%) were paired; of these:
+    4249893 (34.45%) aligned concordantly 0 times
+    6719891 (54.47%) aligned concordantly exactly 1 time
+    1367256 (11.08%) aligned concordantly >1 times
+    ----
+    4249893 pairs aligned concordantly 0 times; of these:
+      1705172 (40.12%) aligned discordantly 1 time
+    ----
+    2544721 pairs aligned 0 times concordantly or discordantly; of these:
+      5089442 mates make up the pairs; of these:
+        2590305 (50.90%) aligned 0 times
+        921847 (18.11%) aligned exactly 1 time
+        1577290 (30.99%) aligned >1 times
+89.50% overall alignment rate
+Mapping finished successfully for VecteurVide-DOX1_R1.clean.fastq.gz and VecteurVide-DOX1_R2.clean.fastq.gz Sat Jul 19 02:32:23 UTC 2025
+19 / 20 : Starting bowtie2 mapping on VecteurVide-DOX2_R1.clean.fastq.gz and VecteurVide-DOX2_R2.clean.fastq.gz
+13664129 reads; of these:
+  13664129 (100.00%) were paired; of these:
+    6183293 (45.25%) aligned concordantly 0 times
+    6175538 (45.20%) aligned concordantly exactly 1 time
+    1305298 (9.55%) aligned concordantly >1 times
+    ----
+    6183293 pairs aligned concordantly 0 times; of these:
+      2115854 (34.22%) aligned discordantly 1 time
+    ----
+    4067439 pairs aligned 0 times concordantly or discordantly; of these:
+      8134878 mates make up the pairs; of these:
+        4852616 (59.65%) aligned 0 times
+        1189470 (14.62%) aligned exactly 1 time
+        2092792 (25.73%) aligned >1 times
+82.24% overall alignment rate
+Mapping finished successfully for VecteurVide-DOX2_R1.clean.fastq.gz and VecteurVide-DOX2_R2.clean.fastq.gz Sat Jul 19 03:09:49 UTC 2025
+20 / 20 : Starting bowtie2 mapping on VecteurVide-DOX3_R1.clean.fastq.gz and VecteurVide-DOX3_R2.clean.fastq.gz
+10370110 reads; of these:
+  10370110 (100.00%) were paired; of these:
+    5034591 (48.55%) aligned concordantly 0 times
+    4289505 (41.36%) aligned concordantly exactly 1 time
+    1046014 (10.09%) aligned concordantly >1 times
+    ----
+    5034591 pairs aligned concordantly 0 times; of these:
+      2346671 (46.61%) aligned discordantly 1 time
+    ----
+    2687920 pairs aligned 0 times concordantly or discordantly; of these:
+      5375840 mates make up the pairs; of these:
+        1255689 (23.36%) aligned 0 times
+        1541936 (28.68%) aligned exactly 1 time
+        2578215 (47.96%) aligned >1 times
+93.95% overall alignment rate
+Mapping finished successfully for VecteurVide-DOX3_R1.clean.fastq.gz and VecteurVide-DOX3_R2.clean.fastq.gz Sat Jul 19 03:40:50 UTC 2025
+JOB DONE mapping Sat Jul 19 03:40:50 UTC 2025

@@ -52,7 +52,7 @@ symbol2entrezid <- function(symbol){ ## clusterProfiler and org.Hs.eg.db
   return(res$ENTREZID)
 }
 
-# Volcano plot from a df genename:log2foldchange:pvalue
+#' Volcano plot from a df genename:log2foldchange:pvalue
 volcano_genes <- function(genesymbol,logfold,pvalue, title, 
                           show_genes=-1, fold_threshold=0.6, pvalue_threshold=0.5){
   df <- data.frame(genesymbol, logfold, pvalue)%>%
@@ -97,7 +97,8 @@ volcano_genes <- function(genesymbol,logfold,pvalue, title,
   return(ggObj)
 }
 
-## input: geneIds separated by '/', output: gene symbols separated by '/' 
+#' input: geneIds separated by '/', output: gene symbols separated by '/' 
+#' for use on Pathways df in enrich_csv
 enrich_add_symbol = function(geneIdstr){
   geneIds = unlist(str_split(geneIdstr, "/"))
   symbols = entrezid2symbol(geneIds)
@@ -105,11 +106,10 @@ enrich_add_symbol = function(geneIdstr){
   return(symbolslash)
 }
 
-## ----------------------------
-## makes a barplot
-## input: enrichment analysis
-## output: ggplot object
-## ----------------------------
+#' makes a barplot
+#' input: enrichment analysis
+#' output: ggplot object
+#' for use in enrich_analysis
 enrich_barplot = function(enrich_results, title, subtitle="", n=15, paletheme = "ggthemes::Sunset-Sunrise Diverging", is_symbol=F){
   ## prepare the df for the barplot
   df = as.data.frame(enrich_results)%>%
@@ -126,10 +126,8 @@ enrich_barplot = function(enrich_results, title, subtitle="", n=15, paletheme = 
   return(ggobj)
 }
 
-## ----------------------------
-## Adds symbol to enrichanalysis and exports in csv
-## input: enrichment analysis
-## ----------------------------
+#' Adds symbol to enrichanalysis and exports in csv
+#' input: enrichment analysis
 enrich_csv = function(enrich_results, out_dir, filename, is_entrez=T){
   enrich_results = as.data.frame(enrich_results)
   ## add symbols if necessary (hallmarks doesn't need it)
@@ -142,11 +140,9 @@ enrich_csv = function(enrich_results, out_dir, filename, is_entrez=T){
   write.csv(enrich_results, filepath)
 }
 
-## ----------------------------
-## Perform enrichment Over-Representation Analysis
-## Input: vector of entrezid
-## Writes graphics and csv to out_dir
-## ----------------------------
+#' Perform enrichment Over-Representation Analysis
+#' Input: vector of entrezid
+#' Writes graphics and csv to out_dir
 enrich_analysis = function(entrezid, title='', subtitle='', n=15, out_dir = 'analysis', paletheme = "ggthemes::Sunset-Sunrise Diverging"){
   if (!dir.exists(out_dir)) {
     dir.create(out_dir)
@@ -217,7 +213,7 @@ enrich_analysis = function(entrezid, title='', subtitle='', n=15, out_dir = 'ana
 }
 
 
-## rerun enrich_analysis to regenerate the graphs without recalculating the pathways
+#' rerun enrich_analysis to regenerate the graphs without recalculating the pathways, from the csv
 re_enrich_analysis = function(title='', subtitle='', n=15, out_dir = 'analysis', paletheme = "ggthemes::Sunset-Sunrise Diverging"){
   if (!dir.exists(out_dir)) {
     dir.create(out_dir)
@@ -266,8 +262,8 @@ re_enrich_analysis = function(title='', subtitle='', n=15, out_dir = 'analysis',
   ggsave(paste0(out_dir, '/', title, '_hallmark.png'), plot = hallmark_barplot, height = 7, width = 7)
 }
 
-## input a csv for a pathway type (like biological processes), exported by enrich_analysis, and used by re_enrich_analysis
-## output a csv file with each significant pathway with all the genes associated
+#' input a csv for a pathway type (like biological processes), exported by enrich_analysis, and used by re_enrich_analysis
+#' output a csv file with each significant pathway with all the genes associated
 extract_pathways = function(csvfile, outfile){
   ## import enrichment from csv
   enrichment = read.csv(csvfile)
@@ -290,7 +286,7 @@ extract_pathways = function(csvfile, outfile){
 }
 
 
-## ggplot scatter function
+#' ggplot scatter function
 scattergg_compare = function(pvalue1, pvalue2, log2FC1, log2FC2, label1, label2, 
                              hgnc_symbol, title, threshold=0.05){
   df = data.frame(pvalue1=pvalue1, pvalue2=pvalue2, log2FC1=log2FC1,
